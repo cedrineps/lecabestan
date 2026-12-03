@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Cabestan | Taverne des Caraïbes</title>
+  <meta name="description" content="Découvrez Le Cabestan, un restaurant immersif entre taverne pirate et plage caribéenne. Cuisine faite maison et saveurs tropicales.">
+  <meta name="theme-color" content="#172E2C">
+  <link rel="canonical" href="https://le-cabestan.example/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Le Cabestan | Taverne des Caraïbes">
+  <meta property="og:description" content="Entre taverne de pirates et plage des Caraïbes, embarquez pour une expérience hors du commun. Cuisine faite maison et saveurs tropicales.">
+  <meta property="og:image" content="assets/img/hero-beach.webp">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23172E2C'/%3E%3Cpath d='M12 44h40l-6 7H18z' fill='%23D89A43'/%3E%3Cpath d='M32 10v34' stroke='%23D89A43' stroke-width='2.5'/%3E%3Cpath d='M33 14c7 2 11 6 13 10-4 3-8 4-13 4z' fill='%23F8EBD5'/%3E%3Cpath d='M31 24c-5 1-9 4-11 8 3 2 7 3 11 3z' fill='%23E8D4B0'/%3E%3C/svg%3E">
+
+  <!-- Typographies -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Pirata+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.remove('no-js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Le Cabestan",
+    "description": "Restaurant immersif entre taverne de pirates et plage caribéenne. Cuisine faite maison et saveurs tropicales.",
+    "servesCuisine": ["Créole", "Caribéenne", "Fruits de mer"],
+    "priceRange": "€€",
+    "image": "assets/img/hero-beach.webp",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Quai des Flibustiers",
+      "postalCode": "97200",
+      "addressLocality": "Fort-de-France",
+      "addressCountry": "FR"
+    },
+    "telephone": "+596 596 00 00 00",
+    "acceptsReservations": "True"
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <!-- ============ INTRO CINÉMATIQUE ============ -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-sky">
+      <div class="stars stars--a"></div>
+      <div class="stars stars--b"></div>
+      <div class="moon"></div>
+    </div>
+
+    <div class="intro-sea">
+      <div class="wave wave--far"></div>
+      <div class="wave wave--mid"></div>
+      <div class="wave wave--near"></div>
+    </div>
+
+    <div class="intro-boat" id="introBoat">
+      <div class="intro-boat-inner">
+        <svg class="ship" viewBox="0 0 560 460" fill="none" aria-hidden="true">
+          <g stroke="#D89A43" stroke-opacity=".3" stroke-width="1.5">
+            <path d="M200 96 L96 330"/><path d="M200 96 L300 330"/>
+            <path d="M288 70 L150 330"/><path d="M288 70 L430 330"/>
+            <path d="M372 120 L300 330"/><path d="M372 120 L470 326"/>
+          </g>
+
+          <g stroke="#211914" stroke-width="7" stroke-linecap="round">
+            <path d="M200 340 L200 96"/>
+            <path d="M288 340 L288 66"/>
+            <path d="M372 340 L372 120"/>
+          </g>
+
+          <g stroke="#211914" stroke-width="4">
+            <path d="M142 150 H258"/><path d="M142 232 H258"/>
+            <path d="M222 118 H354"/><path d="M222 206 H354"/>
+            <path d="M330 166 H414"/><path d="M330 236 H414"/>
+          </g>
+
+          <g fill="#E8D4B0">
+            <path d="M148 154 Q200 178 252 154 L252 226 Q200 248 148 226 Z"/>
+            <path d="M228 122 Q288 148 348 122 L348 202 Q288 224 228 202 Z"/>
+            <path d="M336 170 Q374 188 408 170 L408 232 Q374 248 336 232 Z"/>
+          </g>
+          <g fill="#D89A43" opacity=".26">
+            <path d="M148 190 Q200 212 252 190 L252 226 Q200 248 148 226 Z"/>
+            <path d="M228 162 Q288 186 348 162 L348 202 Q288 224 228 202 Z"/>
+            <path d="M336 200 Q374 216 408 200 L408 232 Q374 248 336 232 Z"/>
+          </g>
+
+          <path d="M288 66 L288 28" stroke="#211914" stroke-width="3"/>
+          <path d="M288 30 L340 43 L288 58 Z" fill="#A64B2A"/>
+
+          <path d="M78 326 Q120 380 280 386 Q442 382 486 326 L456 316 Q400 344 280 344 Q156 344 108 314 Z" fill="#211914"/>
+          <path d="M96 330 Q150 358 280 360 Q410 358 468 330" stroke="#D89A43" stroke-width="3" stroke-opacity=".75"/>
+          <path d="M486 326 L548 292" stroke="#211914" stroke-width="5" stroke-linecap="round"/>
+
+          <g fill="#D89A43">
+            <circle cx="150" cy="316" r="4.5"/>
+            <circle cx="410" cy="316" r="4.5"/>
+          </g>
+          <g fill="#D89A43" opacity=".35">
+            <circle cx="150" cy="316" r="13"/>
+            <circle cx="410" cy="316" r="13"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="intro-caption" id="introCaption">
+      <span class="intro-eyebrow">Taverne des Caraïbes</span>
+      <span class="intro-title">Le Cabestan</span>
+      <span class="intro-tagline">Larguez les amarres, le voyage commence ici.</span>
+    </div>
+
+    <button class="intro-skip" id="skipIntro" type="button">Passer l'introduction</button>
+  </div>
+
+  <!-- ============ EN-TÊTE ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Le Cabestan, retour à l'accueil">
+        <span class="brand-mark" id="brandMark">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M11 44h42l-7 8H18z" fill="currentColor"/>
+            <path d="M32 9v35" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M33 13c7 2 12 6 14 11-4 3-9 4-14 4z" fill="currentColor"/>
+            <path d="M31 23c-6 2-10 5-12 9 3 2 8 3 12 3z" fill="currentColor"/>
+            <path d="M33 36c5 1 9 4 10 7-3 1-7 2-10 2z" fill="currentColor" opacity=".75"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Le Cabestan</span>
+          <span class="brand-sub">Taverne des Caraïbes</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home">Accueil</a></li>
+          <li><a class="nav-link" href="#univers">Notre univers</a></li>
+          <li><a class="nav-link" href="#menu">La carte</a></li>
+          <li><a class="nav-link" href="#restaurant">Le restaurant</a></li>
+          <li><a class="nav-link nav-link--cta" href="#reservation">Réserver</a></li>
+        </ul>
+        <div class="nav-foot">
+          <p>Quai des Flibustiers<br>97200 Fort-de-France</p>
+          <a href="tel:+596596000000">+596 596 00 00 00</a>
+        </div>
+      </nav>
+
+      <a class="btn btn--gold header-cta" href="#reservation">Réserver</a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HÉRO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-veil" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <p class="hero-overline">
+          <span class="rule"></span>
+          Restaurant immersif · Martinique
+          <span class="rule"></span>
+        </p>
+
+        <h1 class="hero-title">
+          Bienvenue à bord<br>
+          du <span class="script">Cabestan</span>
+        </h1>
+
+        <p class="hero-sub">
+          Entre taverne de pirates et plage des Caraïbes,
+          embarquez pour une expérience hors du commun.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn--gold" href="#menu">Découvrir notre carte</a>
+          <a class="btn btn--ghost" href="#reservation">Réserver une table</a>
+        </div>
+
+        <ul class="hero-meta">
+          <li>Cuisine faite maison</li>
+          <li>Saveurs des Caraïbes</li>
+          <li>Ambiance pirate</li>
+        </ul>
+      </div>
+
+      <a class="scroll-cue" href="#univers" aria-label="Faire défiler vers notre univers">
+        <span class="scroll-cue-line"></span>
+        <span class="scroll-cue-text">Larguez les amarres</span>
+      </a>
+
+      <div class="hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+          <path d="M0 60 Q 120 20 240 55 T 480 55 T 720 50 T 960 60 T 1200 45 T 1440 55 V110 H0 Z" fill="#E8D4B0"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ NOTRE UNIVERS ============ -->
+    <section class="section section--sand" id="univers">
+      <div class="container split">
+        <div class="split-media reveal">
+          <div class="media-frame">
+            <img src="assets/img/tavern-interior.webp" alt="Intérieur chaleureux de la taverne : poutres en bois, lanternes et mobilier en rotin" width="1200" height="1500" loading="lazy">
+          </div>
+          <div class="media-badge">
+            <span class="media-badge-num">100%</span>
+            <span class="media-badge-txt">fait maison</span>
+          </div>
+        </div>
+
+        <div class="split-body reveal" style="--d:.1s">
+          <p class="eyebrow">Notre univers</p>
+          <h2 class="section-title">Plus qu'un restaurant,<br><span class="script accent">un voyage.</span></h2>
+          <p class="lead">
+            Poussez les portes de notre taverne et laissez-vous transporter.
+            Bois chaleureux, lanternes suspendues, sable fin et ambiance
+            tropicale composent notre décor.
+          </p>
+          <p>
+            Ici, chaque détail raconte une escale : les cordages, les drapeaux,
+            le rotin patiné par le temps. On s'installe comme à bord d'un navire,
+            entre amis ou en famille, et le temps s'arrête le temps d'un repas.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M5 8h14M7 8c0 4 2 7 5 8 3-1 5-4 5-8"/></svg>
+              Décor de taverne authentique
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18V9a6 6 0 0 1 12 0v9M9 5c0-1 1-2 3-2s3 1 3 2"/></svg>
+              Espace plage inspiré des Caraïbes
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6L12 16.8 6.6 19.6l1.2-6L3.3 9.4l6.1-.8z"/></svg>
+              Une cuisine généreuse et conviviale
+            </li>
+          </ul>
+
+          <a class="link-arrow" href="#restaurant">Découvrir le restaurant <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="container split split--reverse split--maison" id="maison">
+        <div class="split-media reveal">
+          <div class="media-frame">
+            <img src="assets/img/dining-friends.webp" alt="Table conviviale partagée entre amis dans une ambiance chaleureuse" width="1200" height="800" loading="lazy">
+          </div>
+          <div class="media-badge media-badge--round">
+            <span class="script">Fait<br>maison</span>
+          </div>
+        </div>
+
+        <div class="split-body reveal" style="--d:.1s">
+          <p class="eyebrow">La maison</p>
+          <h2 class="section-title">Le goût du<br><span class="script accent">fait maison</span></h2>
+          <p class="lead">
+            Ici, nous prenons le temps de cuisiner. Nos plats sont faits maison,
+            préparés avec soin et inspirés des saveurs généreuses des Caraïbes.
+          </p>
+          <blockquote class="quote">
+            « Du fait maison, de l'entrée au dessert. »
+          </blockquote>
+          <p>
+            Des accras dorés au fondant au chocolat, chaque recette est travaillée
+            sur place, avec des produits choisis et des épices qui voyagent.
+          </p>
+          <a class="link-arrow" href="#menu">Voir la carte du Capitaine <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LA CARTE ============ -->
+    <section class="section section--dark menu-section" id="menu">
+      <div class="container">
+        <header class="section-head section-head--center reveal">
+          <p class="eyebrow eyebrow--gold">La carte</p>
+          <h2 class="section-title section-title--light">La carte du <span class="script accent">Capitaine</span></h2>
+          <p class="section-sub">Des recettes généreuses aux saveurs des îles, toutes préparées maison.</p>
+        </header>
+
+        <div class="menu-tabs reveal" role="tablist" aria-label="Filtrer la carte">
+          <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">Toute la carte</button>
+          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="entrees">Entrées</button>
+          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="plats">Plats</button>
+          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="desserts">Desserts</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+
+          <article class="dish-card reveal" data-category="entrees">
+            <figure class="dish-media">
+              <img src="assets/img/dish-accras.webp" alt="Accras de morue dorés accompagnés d'une sauce créole" width="900" height="675" loading="lazy">
+              <span class="dish-badge">Fait maison</span>
+            </figure>
+            <div class="dish-body">
+              <p class="dish-cat">Entrée · Poisson</p>
+              <h3 class="dish-name">Accras du Capitaine</h3>
+              <p class="dish-desc">
+                Beignets de morue faits maison, parfumés aux herbes et aux épices,
+                accompagnés d'une sauce créole légèrement relevée.
+              </p>
+              <span class="dish-tag">Poisson</span>
+            </div>
+          </article>
+
+          <article class="dish-card reveal" data-category="entrees" style="--d:.08s">
+            <figure class="dish-media">
+              <img src="assets/img/dish-plantain.webp" alt="Croustillants de banane plantain dorés" width="900" height="675" loading="lazy">
+              <span class="dish-badge">Fait maison</span>
+            </figure>
+            <div class="dish-body">
+              <p class="dish-cat">Entrée · Végétarien</p>
+              <h3 class="dish-name">Croustillants des Tropiques</h3>
+              <p class="dish-desc">
+                Bouchées croustillantes de banane plantain, fromage fondant
+                et épices douces, accompagnées d'une sauce mangue-piment.
+              </p>
+              <span class="dish-tag">Végétarien</span>
+            </div>
+          </article>
+
+          <article class="dish-card reveal" data-category="plats">
+            <figure class="dish-media">
+              <img src="assets/img/dish-poisson.webp" alt="Filet de poisson grillé, riz créole et légumes de saison" width="900" height="675" loading="lazy">
+              <span class="dish-badge">Fait maison</span>
+            </figure>
+            <div class="dish-body">
+              <p class="dish-cat">Plat · Poisson</p>
+              <h3 class="dish-name">Le Butin des Mers</h3>
+              <p class="dish-desc">
+                Filet de poisson grillé, marinade citron vert et coriandre,
+                riz créole et légumes de saison aux épices des Caraïbes.
+              </p>
+              <span class="dish-tag">Poisson</span>
+            </div>
+          </article>
+
+          <article class="dish-card reveal" data-category="plats" style="--d:.08s">
+            <figure class="dish-media">
+              <img src="assets/img/dish-porc.webp" alt="Travers de porc caramélisés sauce barbecue à la goyave" width="900" height="675" loading="lazy">
+              <span class="dish-badge">Fait maison</span>
+            </figure>
+            <div class="dish-body">
+              <p class="dish-cat">Plat · Porc</p>
+              <h3 class="dish-name">Le Festin du Pirate</h3>
+              <p class="dish-desc">
+                Travers de porc marinés aux épices créoles, cuits lentement
+                et nappés d'une sauce barbecue maison à la goyave,
+                accompagnés de patates douces rôties.
+              </p>
+              <span class="dish-tag">Porc</span>
+            </div>
+          </article>
+
+          <article class="dish-card reveal" data-category="plats" style="--d:.16s">
+            <figure class="dish-media">
+              <img src="assets/img/dish-vegetarien.webp" alt="Colombo de légumes et pois chiches au lait de coco" width="900" height="675" loading="lazy">
+              <span class="dish-badge">Fait maison</span>
+            </figure>
+            <div class="dish-body">
+              <p class="dish-cat">Plat · Végétarien</p>
+              <h3 class="dish-name">Le Jardin des Antilles</h3>
+              <p class="dish-desc">
+                Colombo de légumes et pois chiches, lait de coco,
+                gingembre et épices douces, servi avec un riz parfumé.
+              </p>
+              <span class="dish-tag">Végétarien</span>
+            </div>
+          </article>
+
+          <article class="dish-card reveal" data-category="desserts">
+            <figure class="dish-media">
+              <img src="assets/img/dish-dessert.webp" alt="Ananas rôti, mangue fraîche et crumble croustillant à la noix de coco" width="900" height="675" loading="lazy">
+              <span class="dish-badge">Fait maison</span>
+            </figure>
+            <div class="dish-body">
+              <p class="dish-cat">Dessert · Fruits exotiques</p>
+              <h3 class="dish-name">Le Trésor des Îles</h3>
+              <p class="dish-desc">
+                Ananas rôti au miel et à la vanille, mangue fraîche,
+                passion et crumble croustillant à la noix de coco.
+              </p>
+              <span class="dish-tag">Fruits exotiques</span>
+            </div>
+          </article>
+
+          <article class="dish-card reveal" data-category="desserts" style="--d:.08s">
+            <figure class="dish-media">
+              <img src="assets/img/dish-chocolat.webp" alt="Moelleux au chocolat au cœur fondant et crème vanillée" width="900" height="675" loading="lazy">
+              <span class="dish-badge">Fait maison</span>
+            </figure>
+            <div class="dish-body">
+              <p class="dish-cat">Dessert · Chocolat</p>
+              <h3 class="dish-name">Le Fondant du Corsaire</h3>
+              <p class="dish-desc">
+                Moelleux au chocolat fait maison, cœur fondant
+                et crème légère à la vanille.
+              </p>
+              <span class="dish-tag">Chocolat</span>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="menu-foot reveal">
+          <p class="menu-note">Tous nos plats sont préparés sur place, de l'entrée au dessert.</p>
+          <a class="btn btn--gold" href="#reservation">Réserver ma table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LE RESTAURANT ============ -->
+    <section class="section section--sand restaurant-section" id="restaurant">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Le restaurant</p>
+          <h2 class="section-title">Une escale <span class="script accent">hors du temps</span></h2>
+          <p class="section-sub section-sub--dark">
+            Une décoration inspirée des anciennes tavernes de pirates,
+            prolongée par un espace plage aux inspirations caribéennes.
+          </p>
+        </header>
+
+        <div class="gallery reveal">
+          <figure class="gallery-main">
+            <img src="assets/img/tavern-interior.webp" alt="Salle principale de la taverne, poutres en bois et lanternes chaudes" width="1200" height="1500" loading="lazy">
+            <figcaption>La taverne</figcaption>
+          </figure>
+          <div class="gallery-side">
+            <figure>
+              <img src="assets/img/bar-lanterns.webp" alt="Lanternes chaudes suspendues au-dessus du bar" width="1200" height="1500" loading="lazy">
+              <figcaption>Les lanternes</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/beach-terrace.webp" alt="Terrasse face à la mer" width="1200" height="900" loading="lazy">
+              <figcaption>La terrasse</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/beach-palm.webp" alt="Plage de sable fin et palmiers" width="1200" height="800" loading="lazy">
+              <figcaption>L'espace plage</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/dining-friends.webp" alt="Convives attablés dans une ambiance festive" width="1200" height="800" loading="lazy">
+              <figcaption>Les soirées</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="atmosphere reveal">
+          <p class="atmosphere-title">L'atmosphère</p>
+          <ul class="chips">
+            <li>Lanternes chaudes</li>
+            <li>Bois &amp; rotin</li>
+            <li>Drapeaux pirates</li>
+            <li>Cordages</li>
+            <li>Plantes tropicales</li>
+            <li>Sable</li>
+            <li>Mobilier en bois</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RÉSERVATION ============ -->
+    <section class="section section--darker reservation-section" id="reservation">
+      <div class="reservation-bg" aria-hidden="true"></div>
+      <div class="container reservation-inner">
+
+        <div class="reservation-aside reveal">
+          <p class="eyebrow eyebrow--gold">Réservation</p>
+          <h2 class="section-title section-title--light">Réservez votre <span class="script accent">escale</span></h2>
+          <p class="section-sub">Votre table vous attend à bord.</p>
+
+          <ul class="info-list">
+            <li>
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <span>
+                <strong>Adresse</strong>
+                Quai des Flibustiers<br>97200 Fort-de-France
+              </span>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <span>
+                <strong>Horaires</strong>
+                Mardi – Dimanche<br>12h – 14h30 · 19h – 22h30
+              </span>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5c0 9 6 15 15 15l2-4-5-2-2 2c-2-1-4-3-5-5l2-2-2-5z"/></svg>
+              </span>
+              <span>
+                <strong>Téléphone</strong>
+                <a href="tel:+596596000000">+596 596 00 00 00</a>
+              </span>
+            </li>
+          </ul>
+
+          <p class="reservation-note">
+            Pour les groupes de plus de 8 personnes, contactez-nous par téléphone.
+          </p>
+        </div>
+
+        <div class="reservation-card reveal" style="--d:.1s">
+          <form class="reservation-form" id="reservationForm" novalidate>
+            <h3 class="form-title">Votre table à bord</h3>
+
+            <div class="field">
+              <label for="nom">Nom complet <span aria-hidden="true">*</span></label>
+              <input type="text" id="nom" name="nom" autocomplete="name" required placeholder="Capitaine Jack">
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" required placeholder="vous@exemple.fr">
+              </div>
+              <div class="field">
+                <label for="telephone">Téléphone <span aria-hidden="true">*</span></label>
+                <input type="tel" id="telephone" name="telephone" autocomplete="tel" required placeholder="06 12 34 56 78">
+              </div>
+            </div>
+
+            <div class="field-row field-row--3">
+              <div class="field">
+                <label for="date">Date <span aria-hidden="true">*</span></label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="field">
+                <label for="heure">Heure <span aria-hidden="true">*</span></label>
+                <input type="time" id="heure" name="heure" required min="12:00" max="22:30">
+              </div>
+              <div class="field">
+                <label for="personnes">Personnes <span aria-hidden="true">*</span></label>
+                <input type="number" id="personnes" name="personnes" required min="1" max="8" value="2">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Une demande particulière ? <span class="optional">(facultatif)</span></label>
+              <textarea id="message" name="message" rows="2" placeholder="Allergies, occasion spéciale, table près de la mer…"></textarea>
+            </div>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+
+            <button class="btn btn--dark btn--block" type="submit">Réserver ma table</button>
+            <p class="form-legal">Réponse confirmée par email. Aucun paiement demandé.</p>
+          </form>
+
+          <div class="reservation-success" id="reservationSuccess" hidden>
+            <span class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            </span>
+            <h3>Bienvenue à bord !</h3>
+            <p id="successText">Votre demande de réservation a bien été enregistrée.</p>
+            <button class="btn btn--ghost btn--ghost-dark" type="button" id="newReservation">Faire une nouvelle demande</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#home" aria-label="Le Cabestan, retour à l'accueil">
+          <span class="brand-mark brand-mark--footer">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M11 44h42l-7 8H18z" fill="currentColor"/>
+              <path d="M32 9v35" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M33 13c7 2 12 6 14 11-4 3-9 4-14 4z" fill="currentColor"/>
+              <path d="M31 23c-6 2-10 5-12 9 3 2 8 3 12 3z" fill="currentColor"/>
+              <path d="M33 36c5 1 9 4 10 7-3 1-7 2-10 2z" fill="currentColor" opacity=".75"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Le Cabestan</span>
+            <span class="brand-sub">Taverne des Caraïbes</span>
+          </span>
+        </a>
+        <p class="footer-slogan">« La mer nous rassemble,<br>la cuisine nous fait voyager. »</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Plan du site">
+        <h4>Naviguer</h4>
+        <ul>
+          <li><a href="#home">Accueil</a></li>
+          <li><a href="#univers">Notre univers</a></li>
+          <li><a href="#menu">La carte</a></li>
+          <li><a href="#restaurant">Le restaurant</a></li>
+          <li><a href="#reservation">Réservation</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h4>Nous trouver</h4>
+        <p>Quai des Flibustiers<br>97200 Fort-de-France</p>
+        <p><a href="tel:+596596000000">+596 596 00 00 00</a><br>
+        <a href="mailto:bonjour@le-cabestan.example">bonjour@le-cabestan.example</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horaires</h4>
+        <p>Mardi – Dimanche<br>12h – 14h30<br>19h – 22h30</p>
+        <p class="footer-closed">Fermé le lundi</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Le Cabestan — Tous droits réservés.</p>
+      <ul>
+        <li><a href="#">Mentions légales</a></li>
+        <li><a href="#">Confidentialité</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Revenir en haut de la page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
