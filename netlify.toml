@@ -1,0 +1,17 @@
+# Configuration Netlify — site statique, aucun build nécessaire
+[build]
+  publish = "."
+
+# En-têtes HTTP (voir aussi _headers, utilisé aussi en drag & drop)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

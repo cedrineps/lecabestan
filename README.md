@@ -19,6 +19,9 @@ Site vitrine one-page pour **Le Cabestan**, un restaurant immersif entre taverne
 ├── index.html          # Structure et contenu de la page
 ├── styles.css          # Direction artistique et responsive
 ├── script.js           # Intro, navigation, filtres, formulaire, révélations
+├── netlify.toml        # Configuration de déploiement Netlify
+├── _headers            # En-têtes de sécurité et de cache
+├── robots.txt
 └── assets/
     └── img/            # Visuels optimisés en WebP
 ```
@@ -40,8 +43,29 @@ Astuce : ajouter `?intro=0` à l'URL pour passer l'animation d'ouverture.
 
 - **Couleurs et typographies** : variables CSS en tête de `styles.css` (`:root`).
 - **Textes et plats** : directement dans `index.html`.
-- **Réservation** : le formulaire est une démonstration front-end (validation + message de confirmation). Pour recevoir de vraies demandes, brancher un service comme Formspree, Netlify Forms ou une API maison.
+- **Réservation** : le formulaire est branché sur **Netlify Forms** (nom du formulaire : `reservation`). Les demandes apparaissent dans l'onglet *Forms* du tableau de bord Netlify. En local, une confirmation simulée est affichée.
 - **Coordonnées** : l'adresse, le téléphone et les horaires sont des exemples à remplacer.
+
+## Déployer sur Netlify
+
+### Option A — Depuis GitHub (recommandé)
+
+1. Netlify → **Add new site** → **Import an existing project** → **GitHub**.
+2. Choisir le dépôt `cedrineps/lecabestan`.
+3. Réglages de build :
+   - **Build command** : *(laisser vide)*
+   - **Publish directory** : `.`
+4. **Deploy site**. Chaque `git push` sur `main` redéploiera automatiquement.
+
+### Option B — Glisser-déposer
+
+Netlify → **Deploy manually** → glisser le dossier du projet (sans le dossier `.git`).
+
+### Après le déploiement
+
+- Le formulaire de réservation est actif : vérifier la réception dans **Forms**.
+- Mettre à jour l'URL canonique et l'image Open Graph (`og:image`) avec le domaine final dans `index.html`.
+- Activer éventuellement un domaine personnalisé dans **Domain settings**.
 
 ## Crédits photos
 

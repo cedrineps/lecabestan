@@ -1221,6 +1221,15 @@ button { font: inherit; }
   color: var(--green);
 }
 
+/* Champ anti-robots (Netlify Forms) */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .field { display: grid; gap: .4rem; margin-bottom: 1rem; }
 .field label {
   font-family: var(--font-display);

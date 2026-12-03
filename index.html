@@ -6,7 +6,6 @@
   <title>Le Cabestan | Taverne des Caraïbes</title>
   <meta name="description" content="Découvrez Le Cabestan, un restaurant immersif entre taverne pirate et plage caribéenne. Cuisine faite maison et saveurs tropicales.">
   <meta name="theme-color" content="#172E2C">
-  <link rel="canonical" href="https://le-cabestan.example/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -526,7 +525,12 @@
         </div>
 
         <div class="reservation-card reveal" style="--d:.1s">
-          <form class="reservation-form" id="reservationForm" novalidate>
+          <form class="reservation-form" id="reservationForm" name="reservation" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <input type="hidden" name="form-name" value="reservation">
+            <p class="hp" aria-hidden="true">
+              <label>Ne pas remplir ce champ <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+            </p>
+
             <h3 class="form-title">Votre table à bord</h3>
 
             <div class="field">

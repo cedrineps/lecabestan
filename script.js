@@ -343,7 +343,23 @@
   }
 
   if (form && success) {
-    form.addEventListener("submit", (event) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn ? submitBtn.textContent : "";
+
+    const showSuccess = (firstName, people, dateLabel, time) => {
+      if (successText) {
+        successText.textContent = `Merci ${firstName}. Votre demande pour ${people} ${
+          Number(people) > 1 ? "personnes" : "personne"
+        } le ${dateLabel} à ${time} a bien été envoyée. Nous revenons vers vous rapidement pour la confirmer.`;
+      }
+
+      form.hidden = true;
+      success.hidden = false;
+      success.setAttribute("tabindex", "-1");
+      success.focus();
+    };
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (formError) formError.hidden = true;
 
@@ -368,16 +384,40 @@
       const dateLabel = formatDate(String(data.get("date")));
       const time = String(data.get("heure")).replace(":", "h");
 
-      if (successText) {
-        successText.textContent = `Merci ${firstName}. Votre table pour ${people} ${
-          Number(people) > 1 ? "personnes" : "personne"
-        } est demandée le ${dateLabel} à ${time}. Une confirmation vous sera envoyée par email.`;
+      const isLocal =
+        window.location.protocol === "file:" ||
+        /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Envoi en cours…";
       }
 
-      form.hidden = true;
-      success.hidden = false;
-      success.setAttribute("tabindex", "-1");
-      success.focus();
+      try {
+        // Envoi vers Netlify Forms (fonctionne aussi sur un domaine personnalisé)
+        const response = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(data).toString()
+        });
+
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        showSuccess(firstName, people, dateLabel, time);
+      } catch (err) {
+        if (isLocal) {
+          // Aperçu local : Netlify Forms n'est pas disponible, on simule la confirmation
+          showSuccess(firstName, people, dateLabel, time);
+        } else if (formError) {
+          formError.textContent =
+            "L'envoi n'a pas abouti. Merci de réessayer ou de nous appeler au +596 596 00 00 00.";
+          formError.hidden = false;
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitLabel;
+        }
+      }
     });
   }
 
