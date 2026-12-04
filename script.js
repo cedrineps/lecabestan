@@ -269,37 +269,158 @@
   }
 
   /* ------------------------------------------------------------------
-     6. Filtres de la carte
+     6. La carte — carnet de voyage horizontal
      ------------------------------------------------------------------ */
-  const menuTabs = Array.from(document.querySelectorAll(".menu-tab"));
-  const dishCards = Array.from(document.querySelectorAll(".dish-card"));
+  const menuSection = document.getElementById("menu");
+  const menuTrack = document.getElementById("menuTrack");
+  const menuDots = document.getElementById("menuDots");
+  const menuCounter = document.getElementById("menuCounter");
+  const menuPrev = document.getElementById("menuPrev");
+  const menuNext = document.getElementById("menuNext");
+  const menuDesktop = window.matchMedia("(min-width: 961px)");
 
-  menuTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const filter = tab.dataset.filter;
+  let menuSpreads = [];
+  let menuIndex = 0;
+  let menuFrame = null;
+  let menuResizeTimer = null;
 
-      menuTabs.forEach((item) => {
-        const active = item === tab;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-selected", String(active));
+  function menuHorizontal() {
+    return !!menuSection && !!menuTrack && menuDesktop.matches && !prefersReducedMotion;
+  }
+
+  function menuMaxScroll() {
+    return Math.max(0, menuTrack.scrollWidth - menuTrack.clientWidth);
+  }
+
+  function updateMenuHud() {
+    if (menuDots) {
+      Array.from(menuDots.children).forEach((dot, i) => {
+        const active = i === menuIndex;
+        dot.classList.toggle("is-active", active);
+        if (active) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
       });
+    }
 
-      dishCards.forEach((card) => {
-        const visible = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("is-hidden", !visible);
+    if (menuCounter) {
+      menuCounter.textContent = `${String(menuIndex + 1).padStart(2, "0")} / ${String(
+        menuSpreads.length
+      ).padStart(2, "0")}`;
+    }
 
-        if (visible && !prefersReducedMotion) {
-          card.animate(
-            [
-              { opacity: 0, transform: "translateY(14px)" },
-              { opacity: 1, transform: "translateY(0)" }
-            ],
-            { duration: 420, easing: "cubic-bezier(.22,.61,.36,1)" }
-          );
-        }
-      });
+    if (menuPrev) menuPrev.disabled = menuIndex <= 0;
+    if (menuNext) menuNext.disabled = menuIndex >= menuSpreads.length - 1;
+  }
+
+  function updateMenu() {
+    if (!menuHorizontal()) return;
+
+    const distance = menuSection.offsetHeight - window.innerHeight;
+    const rect = menuSection.getBoundingClientRect();
+    const progress = distance > 0 ? Math.min(1, Math.max(0, -rect.top / distance)) : 0;
+
+    menuTrack.style.transform = `translate3d(${-progress * menuMaxScroll()}px, 0, 0)`;
+
+    const index = Math.round(progress * (menuSpreads.length - 1));
+    if (index !== menuIndex) {
+      menuIndex = index;
+      updateMenuHud();
+    }
+  }
+
+  function goToSpread(index) {
+    if (!menuHorizontal() || !menuSpreads.length) return;
+
+    const clamped = Math.max(0, Math.min(menuSpreads.length - 1, index));
+    const distance = menuSection.offsetHeight - window.innerHeight;
+    const target =
+      menuSection.offsetTop + (clamped / (menuSpreads.length - 1)) * distance;
+
+    window.scrollTo({
+      top: target,
+      behavior: prefersReducedMotion ? "auto" : "smooth"
     });
-  });
+  }
+
+  function buildMenuDots() {
+    if (!menuDots) return;
+    menuDots.innerHTML = "";
+
+    menuSpreads.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "menu-dot";
+      dot.setAttribute("aria-label", `Page ${i + 1} sur ${menuSpreads.length}`);
+      dot.addEventListener("click", () => goToSpread(i));
+      menuDots.appendChild(dot);
+    });
+  }
+
+  function setupMenu() {
+    if (!menuSection || !menuTrack) return;
+
+    menuSpreads = Array.from(menuTrack.querySelectorAll(".spread"));
+
+    if (menuHorizontal()) {
+      menuSection.classList.add("menu-horizontal");
+      menuSection.style.setProperty("--menu-spreads", menuSpreads.length);
+
+      if (menuDots && menuDots.children.length !== menuSpreads.length) buildMenuDots();
+
+      menuIndex = -1;
+      updateMenu();
+      updateMenuHud();
+    } else {
+      menuSection.classList.remove("menu-horizontal");
+      menuSection.style.removeProperty("--menu-spreads");
+      menuTrack.style.transform = "";
+      menuIndex = 0;
+    }
+  }
+
+  if (menuSection && menuTrack) {
+    setupMenu();
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!menuHorizontal() || menuFrame) return;
+        menuFrame = window.requestAnimationFrame(() => {
+          updateMenu();
+          menuFrame = null;
+        });
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", () => {
+      window.clearTimeout(menuResizeTimer);
+      menuResizeTimer = window.setTimeout(setupMenu, 150);
+    });
+
+    if (menuPrev) menuPrev.addEventListener("click", () => goToSpread(menuIndex - 1));
+    if (menuNext) menuNext.addEventListener("click", () => goToSpread(menuIndex + 1));
+
+    document.addEventListener("keydown", (event) => {
+      if (!menuHorizontal()) return;
+
+      const rect = menuSection.getBoundingClientRect();
+      const pinned = rect.top <= 0 && rect.bottom >= window.innerHeight;
+      if (!pinned) return;
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goToSpread(menuIndex + 1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goToSpread(menuIndex - 1);
+      }
+    });
+
+    if (typeof menuDesktop.addEventListener === "function") {
+      menuDesktop.addEventListener("change", setupMenu);
+    }
+  }
 
   /* ------------------------------------------------------------------
      7. Formulaire de réservation

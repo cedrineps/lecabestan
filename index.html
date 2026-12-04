@@ -20,7 +20,7 @@
   <!-- Typographies -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Pirata+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cinzel:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Pirata+One&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.remove('no-js');</script>
@@ -148,6 +148,7 @@
           <li><a class="nav-link" href="#home">Accueil</a></li>
           <li><a class="nav-link" href="#univers">Notre univers</a></li>
           <li><a class="nav-link" href="#menu">La carte</a></li>
+          <li><a class="nav-link" href="#cocktails">Cocktails</a></li>
           <li><a class="nav-link" href="#restaurant">Le restaurant</a></li>
           <li><a class="nav-link nav-link--cta" href="#reservation">Réserver</a></li>
         </ul>
@@ -287,143 +288,553 @@
       </div>
     </section>
 
-    <!-- ============ LA CARTE ============ -->
-    <section class="section section--dark menu-section" id="menu">
+    <!-- ============ LA CARTE — CARNET DE VOYAGE ============ -->
+    <section class="section--dark menu-section" id="menu">
+      <div class="menu-sticky">
+        <div class="menu-track" id="menuTrack">
+
+          <!-- Couverture -->
+          <article class="spread spread--cover" aria-label="Couverture de la carte">
+            <div class="book book--cover">
+              <div class="cover-frame">
+                <svg class="cover-ship" viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M11 44h42l-7 8H18z" fill="currentColor"/>
+                  <path d="M32 9v35" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M33 13c7 2 12 6 14 11-4 3-9 4-14 4z" fill="currentColor"/>
+                  <path d="M31 23c-6 2-10 5-12 9 3 2 8 3 12 3z" fill="currentColor"/>
+                  <path d="M33 36c5 1 9 4 10 7-3 1-7 2-10 2z" fill="currentColor" opacity=".7"/>
+                </svg>
+                <p class="cover-kicker">Carnet de bord</p>
+                <h2 class="cover-title">La carte du <span class="script">Capitaine</span></h2>
+                <p class="cover-sub">Sept escales, sept recettes, une mer de saveurs.</p>
+                <span class="cover-rule" aria-hidden="true"></span>
+                <p class="cover-hint">Faites défiler pour tourner les pages <span aria-hidden="true">→</span></p>
+                <span class="cover-stamp">Le Cabestan<br>Taverne des Caraïbes</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 01 — Accras -->
+          <article class="spread" data-category="entrees">
+            <div class="book">
+              <section class="page page--left">
+                <figure class="plate">
+                  <span class="tape tape--tl" aria-hidden="true"></span>
+                  <span class="tape tape--br" aria-hidden="true"></span>
+                  <div class="plate-photo">
+                    <img src="assets/img/dish-accras.webp" alt="Accras de morue dorés accompagnés d'une sauce créole" width="900" height="675" loading="lazy">
+                  </div>
+                  <figcaption>Accras du Capitaine</figcaption>
+                </figure>
+                <p class="hand-note hand-note--tr">Spécialité<br>du capitaine</p>
+                <span class="page-num">01</span>
+              </section>
+
+              <section class="page page--right">
+                <p class="page-kicker">Entrée · Poisson</p>
+                <h3 class="page-title">Accras du Capitaine</h3>
+                <p class="composition-label">Composition</p>
+                <p class="page-desc">
+                  Beignets de morue faits maison, parfumés aux herbes et aux épices,
+                  accompagnés d'une sauce créole légèrement relevée.
+                </p>
+                <p class="page-margin-note">À croquer brûlants, trempés dans la sauce.</p>
+                <div class="allergens">
+                  <p class="allergens-title">Allergènes <span>liste indicative</span></p>
+                  <ul>
+                    <li>Poisson</li>
+                    <li>Gluten</li>
+                    <li>Œuf</li>
+                  </ul>
+                </div>
+                <span class="stamp" aria-hidden="true">Fait<br>maison</span>
+                <span class="page-num">02</span>
+              </section>
+            </div>
+          </article>
+
+          <!-- 02 — Croustillants -->
+          <article class="spread" data-category="entrees">
+            <div class="book">
+              <section class="page page--left">
+                <figure class="plate">
+                  <span class="tape tape--tl" aria-hidden="true"></span>
+                  <span class="tape tape--br" aria-hidden="true"></span>
+                  <div class="plate-photo">
+                    <img src="assets/img/dish-plantain.webp" alt="Croustillants de banane plantain dorés" width="900" height="675" loading="lazy">
+                  </div>
+                  <figcaption>Croustillants des Tropiques</figcaption>
+                </figure>
+                <p class="hand-note hand-note--tr">À partager<br>entre amis</p>
+                <span class="page-num">03</span>
+              </section>
+
+              <section class="page page--right">
+                <p class="page-kicker">Entrée · Végétarien</p>
+                <h3 class="page-title">Croustillants des Tropiques</h3>
+                <p class="composition-label">Composition</p>
+                <p class="page-desc">
+                  Bouchées croustillantes de banane plantain, fromage fondant
+                  et épices douces, accompagnées d'une sauce mangue-piment.
+                </p>
+                <p class="page-margin-note">Le contraste sucré-salé qui met tout le monde d'accord.</p>
+                <div class="allergens">
+                  <p class="allergens-title">Allergènes <span>liste indicative</span></p>
+                  <ul>
+                    <li>Gluten</li>
+                    <li>Lait</li>
+                    <li>Œuf</li>
+                  </ul>
+                </div>
+                <span class="stamp" aria-hidden="true">Fait<br>maison</span>
+                <span class="page-num">04</span>
+              </section>
+            </div>
+          </article>
+
+          <!-- 03 — Butin des Mers -->
+          <article class="spread" data-category="plats">
+            <div class="book">
+              <section class="page page--left">
+                <figure class="plate">
+                  <span class="tape tape--tl" aria-hidden="true"></span>
+                  <span class="tape tape--br" aria-hidden="true"></span>
+                  <div class="plate-photo">
+                    <img src="assets/img/dish-poisson.webp" alt="Filet de poisson grillé, riz créole et légumes de saison" width="900" height="675" loading="lazy">
+                  </div>
+                  <figcaption>Le Butin des Mers</figcaption>
+                </figure>
+                <p class="hand-note hand-note--tr">Pêche<br>du jour</p>
+                <span class="page-num">05</span>
+              </section>
+
+              <section class="page page--right">
+                <p class="page-kicker">Plat · Poisson</p>
+                <h3 class="page-title">Le Butin des Mers</h3>
+                <p class="composition-label">Composition</p>
+                <p class="page-desc">
+                  Filet de poisson grillé, marinade citron vert et coriandre,
+                  riz créole et légumes de saison aux épices des Caraïbes.
+                </p>
+                <p class="page-margin-note">Selon la marée du jour — demandez la pêche du matin.</p>
+                <div class="allergens">
+                  <p class="allergens-title">Allergènes <span>liste indicative</span></p>
+                  <ul>
+                    <li>Poisson</li>
+                  </ul>
+                </div>
+                <span class="stamp" aria-hidden="true">Fait<br>maison</span>
+                <span class="page-num">06</span>
+              </section>
+            </div>
+          </article>
+
+          <!-- 04 — Festin du Pirate -->
+          <article class="spread" data-category="plats">
+            <div class="book">
+              <section class="page page--left">
+                <figure class="plate">
+                  <span class="tape tape--tl" aria-hidden="true"></span>
+                  <span class="tape tape--br" aria-hidden="true"></span>
+                  <div class="plate-photo">
+                    <img src="assets/img/dish-porc.webp" alt="Travers de porc caramélisés sauce barbecue à la goyave" width="900" height="675" loading="lazy">
+                  </div>
+                  <figcaption>Le Festin du Pirate</figcaption>
+                </figure>
+                <p class="hand-note hand-note--tr">Pour les<br>gros appétits</p>
+                <span class="page-num">07</span>
+              </section>
+
+              <section class="page page--right">
+                <p class="page-kicker">Plat · Porc</p>
+                <h3 class="page-title">Le Festin du Pirate</h3>
+                <p class="composition-label">Composition</p>
+                <p class="page-desc">
+                  Travers de porc marinés aux épices créoles, cuits lentement
+                  et nappés d'une sauce barbecue maison à la goyave,
+                  accompagnés de patates douces rôties.
+                </p>
+                <p class="page-margin-note">Prévoyez du temps… et de l'appétit.</p>
+                <div class="allergens">
+                  <p class="allergens-title">Allergènes <span>liste indicative</span></p>
+                  <ul>
+                    <li>Porc</li>
+                    <li>Gluten</li>
+                    <li>Moutarde</li>
+                  </ul>
+                </div>
+                <span class="stamp" aria-hidden="true">Fait<br>maison</span>
+                <span class="page-num">08</span>
+              </section>
+            </div>
+          </article>
+
+          <!-- 05 — Jardin des Antilles -->
+          <article class="spread" data-category="plats">
+            <div class="book">
+              <section class="page page--left">
+                <figure class="plate">
+                  <span class="tape tape--tl" aria-hidden="true"></span>
+                  <span class="tape tape--br" aria-hidden="true"></span>
+                  <div class="plate-photo">
+                    <img src="assets/img/dish-vegetarien.webp" alt="Colombo de légumes et pois chiches au lait de coco" width="900" height="675" loading="lazy">
+                  </div>
+                  <figcaption>Le Jardin des Antilles</figcaption>
+                </figure>
+                <p class="hand-note hand-note--tr">Cueillette<br>du jardin</p>
+                <span class="page-num">09</span>
+              </section>
+
+              <section class="page page--right">
+                <p class="page-kicker">Plat · Végétarien</p>
+                <h3 class="page-title">Le Jardin des Antilles</h3>
+                <p class="composition-label">Composition</p>
+                <p class="page-desc">
+                  Colombo de légumes et pois chiches, lait de coco,
+                  gingembre et épices douces, servi avec un riz parfumé.
+                </p>
+                <p class="page-margin-note">Végétarien, mais pas triste du tout.</p>
+                <div class="allergens">
+                  <p class="allergens-title">Allergènes <span>liste indicative</span></p>
+                  <ul>
+                    <li>Aucun des 14 allergènes majeurs</li>
+                  </ul>
+                </div>
+                <span class="stamp" aria-hidden="true">Fait<br>maison</span>
+                <span class="page-num">10</span>
+              </section>
+            </div>
+          </article>
+
+          <!-- 06 — Trésor des Îles -->
+          <article class="spread" data-category="desserts">
+            <div class="book">
+              <section class="page page--left">
+                <figure class="plate">
+                  <span class="tape tape--tl" aria-hidden="true"></span>
+                  <span class="tape tape--br" aria-hidden="true"></span>
+                  <div class="plate-photo">
+                    <img src="assets/img/dish-dessert.webp" alt="Ananas rôti, mangue fraîche et crumble croustillant à la noix de coco" width="900" height="675" loading="lazy">
+                  </div>
+                  <figcaption>Le Trésor des Îles</figcaption>
+                </figure>
+                <p class="hand-note hand-note--tr">Douceur<br>des îles</p>
+                <span class="page-num">11</span>
+              </section>
+
+              <section class="page page--right">
+                <p class="page-kicker">Dessert · Fruits exotiques</p>
+                <h3 class="page-title">Le Trésor des Îles</h3>
+                <p class="composition-label">Composition</p>
+                <p class="page-desc">
+                  Ananas rôti au miel et à la vanille, mangue fraîche,
+                  passion et crumble croustillant à la noix de coco.
+                </p>
+                <p class="page-margin-note">Une escale sucrée au coucher du soleil.</p>
+                <div class="allergens">
+                  <p class="allergens-title">Allergènes <span>liste indicative</span></p>
+                  <ul>
+                    <li>Gluten</li>
+                    <li>Lait</li>
+                    <li>Noix de coco</li>
+                  </ul>
+                </div>
+                <span class="stamp" aria-hidden="true">Fait<br>maison</span>
+                <span class="page-num">12</span>
+              </section>
+            </div>
+          </article>
+
+          <!-- 07 — Fondant du Corsaire -->
+          <article class="spread" data-category="desserts">
+            <div class="book">
+              <section class="page page--left">
+                <figure class="plate">
+                  <span class="tape tape--tl" aria-hidden="true"></span>
+                  <span class="tape tape--br" aria-hidden="true"></span>
+                  <div class="plate-photo">
+                    <img src="assets/img/dish-chocolat.webp" alt="Moelleux au chocolat au cœur fondant et crème vanillée" width="900" height="675" loading="lazy">
+                  </div>
+                  <figcaption>Le Fondant du Corsaire</figcaption>
+                </figure>
+                <p class="hand-note hand-note--tr">Le trésor<br>caché</p>
+                <span class="page-num">13</span>
+              </section>
+
+              <section class="page page--right">
+                <p class="page-kicker">Dessert · Chocolat</p>
+                <h3 class="page-title">Le Fondant du Corsaire</h3>
+                <p class="composition-label">Composition</p>
+                <p class="page-desc">
+                  Moelleux au chocolat fait maison, cœur fondant
+                  et crème légère à la vanille.
+                </p>
+                <p class="page-margin-note">Cœur coulant : à ne pas partager.</p>
+                <div class="allergens">
+                  <p class="allergens-title">Allergènes <span>liste indicative</span></p>
+                  <ul>
+                    <li>Gluten</li>
+                    <li>Œuf</li>
+                    <li>Lait</li>
+                    <li>Soja</li>
+                  </ul>
+                </div>
+                <span class="stamp" aria-hidden="true">Fait<br>maison</span>
+                <span class="page-num">14</span>
+              </section>
+            </div>
+          </article>
+
+          <!-- Fin de la carte -->
+          <article class="spread spread--end" aria-label="Fin de la carte">
+            <div class="book book--end">
+              <div class="end-inner">
+                <p class="hand-note hand-note--center">Fin de la carte</p>
+                <h2 class="end-title">Bon vent,<br><span class="script">belles escales.</span></h2>
+                <p class="end-text">La mer nous rassemble, la cuisine nous fait voyager.</p>
+                <a class="btn btn--gold" href="#reservation">Réserver ma table</a>
+                <p class="end-note">
+                  Allergènes indiqués à titre indicatif. Notre équipe reste à votre
+                  disposition pour toute allergie ou intolérance.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="menu-hud" id="menuHud">
+          <button class="menu-arrow" id="menuPrev" type="button" aria-label="Page précédente du carnet">←</button>
+          <div class="menu-dots" id="menuDots"></div>
+          <span class="menu-counter" id="menuCounter">01 / 09</span>
+          <button class="menu-arrow" id="menuNext" type="button" aria-label="Page suivante du carnet">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LE BAR DE PLAGE — COCKTAILS ============ -->
+    <section class="cocktails" id="cocktails">
+      <span class="cocktail-sun" aria-hidden="true"></span>
+
+      <svg class="cocktail-palm cocktail-palm--left" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <g fill="currentColor">
+          <path d="M122 232c-3-54 3-102 22-144-6 46-8 92-6 144z"/>
+          <path d="M122 154c-29-3-52-17-67-42 26 2 49 12 67 31z"/>
+          <path d="M128 142c27-7 48-24 60-49-25 4-46 16-60 35z"/>
+          <path d="M118 120c-25-5-44-19-55-42 21 2 40 12 55 29z"/>
+          <path d="M132 108c23-8 40-23 50-44-21 4-38 14-50 31z"/>
+          <path d="M124 88c-18-5-32-17-40-35 16 2 30 10 40 24z"/>
+          <path d="M134 78c16-6 28-18 34-34-14 4-26 12-34 24z"/>
+          <path d="M128 58c-11-6-19-16-23-31 10 2 18 8 23 18z"/>
+          <path d="M136 50c8-6 14-14 16-26-8 4-14 10-16 18z"/>
+        </g>
+      </svg>
+      <svg class="cocktail-palm cocktail-palm--right" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <g fill="currentColor">
+          <path d="M122 232c-3-54 3-102 22-144-6 46-8 92-6 144z"/>
+          <path d="M122 154c-29-3-52-17-67-42 26 2 49 12 67 31z"/>
+          <path d="M128 142c27-7 48-24 60-49-25 4-46 16-60 35z"/>
+          <path d="M118 120c-25-5-44-19-55-42 21 2 40 12 55 29z"/>
+          <path d="M132 108c23-8 40-23 50-44-21 4-38 14-50 31z"/>
+          <path d="M124 88c-18-5-32-17-40-35 16 2 30 10 40 24z"/>
+          <path d="M134 78c16-6 28-18 34-34-14 4-26 12-34 24z"/>
+          <path d="M128 58c-11-6-19-16-23-31 10 2 18 8 23 18z"/>
+          <path d="M136 50c8-6 14-14 16-26-8 4-14 10-16 18z"/>
+        </g>
+      </svg>
+
       <div class="container">
-        <header class="section-head section-head--center reveal">
-          <p class="eyebrow eyebrow--gold">La carte</p>
-          <h2 class="section-title section-title--light">La carte du <span class="script accent">Capitaine</span></h2>
-          <p class="section-sub">Des recettes généreuses aux saveurs des îles, toutes préparées maison.</p>
+        <header class="cocktails-head reveal">
+          <p class="eyebrow">Le bar de plage</p>
+          <h2 class="section-title">Cocktails <span class="script">&amp; rhums arrangés</span></h2>
+          <p class="cocktails-sub">
+            Les pieds dans le sable, un verre à la main : la carte du sunset,
+            à siroter face au coucher de soleil.
+          </p>
+          <p class="cocktails-happy">Happy hour · 17h – 19h</p>
         </header>
 
-        <div class="menu-tabs reveal" role="tablist" aria-label="Filtrer la carte">
-          <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">Toute la carte</button>
-          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="entrees">Entrées</button>
-          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="plats">Plats</button>
-          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="desserts">Desserts</button>
+        <div class="cocktail-grid">
+
+          <!-- Ti' Punch -->
+          <article class="cocktail-card reveal">
+            <div class="cocktail-art">
+              <svg viewBox="0 0 120 150" role="img" aria-label="Ti' Punch">
+                <ellipse cx="60" cy="131" rx="33" ry="5" fill="rgba(59,42,29,.12)"/>
+                <path d="M34 52h52l-5 66a9 9 0 0 1-9 8H48a9 9 0 0 1-9-8z" fill="#FBF5E6" stroke="#172E2C" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M38 70h44l-4 47a7 7 0 0 1-7 6H49a7 7 0 0 1-7-6z" fill="#D89A43"/>
+                <path d="M38 70h44" stroke="#172E2C" stroke-width="2.6"/>
+                <rect x="50" y="80" width="12" height="11" rx="2" fill="#F8EBD5" opacity=".45" transform="rotate(-8 56 85)"/>
+                <rect x="64" y="94" width="11" height="10" rx="2" fill="#F8EBD5" opacity=".35" transform="rotate(10 69 99)"/>
+                <circle cx="79" cy="54" r="12" fill="#8FBF6A" stroke="#172E2C" stroke-width="2.6"/>
+                <path d="M79 44v20M69 54h20M72 47l14 14M86 47L72 61" stroke="#F8EBD5" stroke-width="1.5"/>
+                <rect x="53" y="30" width="5" height="30" rx="2.5" fill="#A64B2A" transform="rotate(12 55.5 45)"/>
+              </svg>
+            </div>
+            <div class="cocktail-body">
+              <div class="cocktail-top">
+                <h3 class="cocktail-name">Ti' Punch</h3>
+                <span class="cocktail-price">9 €</span>
+              </div>
+              <p class="cocktail-ing">Rhum agricole, citron vert, sirop de canne.</p>
+              <p class="cocktail-tag">Le classique créole</p>
+            </div>
+          </article>
+
+          <!-- Mojito créole -->
+          <article class="cocktail-card reveal">
+            <div class="cocktail-art">
+              <svg viewBox="0 0 120 150" role="img" aria-label="Mojito créole">
+                <ellipse cx="60" cy="131" rx="31" ry="5" fill="rgba(59,42,29,.12)"/>
+                <path d="M40 40h40l-4 84a8 8 0 0 1-8 7H52a8 8 0 0 1-8-7z" fill="#FBF5E6" stroke="#172E2C" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M43 56h34l-3 66a6 6 0 0 1-6 6H52a6 6 0 0 1-6-6z" fill="#BFD9A8"/>
+                <path d="M43 56h34" stroke="#172E2C" stroke-width="2.6"/>
+                <circle cx="47" cy="45" r="10" fill="#8FBF6A" stroke="#172E2C" stroke-width="2.4"/>
+                <path d="M47 36v18M38 45h18M40 38l14 14M54 38L40 52" stroke="#F8EBD5" stroke-width="1.4"/>
+                <ellipse cx="63" cy="49" rx="6.5" ry="3" fill="#4F7F43" transform="rotate(-32 63 49)"/>
+                <ellipse cx="72" cy="56" rx="6" ry="2.8" fill="#5C8F4E" transform="rotate(24 72 56)"/>
+                <ellipse cx="58" cy="60" rx="5.5" ry="2.6" fill="#4F7F43" transform="rotate(38 58 60)"/>
+                <rect x="66" y="20" width="5" height="36" rx="2.5" fill="#E2725B" transform="rotate(9 68.5 38)"/>
+                <circle cx="56" cy="78" r="1.8" fill="#F8EBD5" opacity=".6"/>
+                <circle cx="68" cy="88" r="1.5" fill="#F8EBD5" opacity=".6"/>
+                <circle cx="61" cy="100" r="1.4" fill="#F8EBD5" opacity=".6"/>
+              </svg>
+            </div>
+            <div class="cocktail-body">
+              <div class="cocktail-top">
+                <h3 class="cocktail-name">Mojito créole</h3>
+                <span class="cocktail-price">10 €</span>
+              </div>
+              <p class="cocktail-ing">Rhum blanc, menthe fraîche, citron vert, eau gazeuse.</p>
+              <p class="cocktail-tag">Fraîcheur des tropiques</p>
+            </div>
+          </article>
+
+          <!-- Piña Colada -->
+          <article class="cocktail-card reveal">
+            <div class="cocktail-art">
+              <svg viewBox="0 0 120 150" role="img" aria-label="Piña Colada">
+                <ellipse cx="60" cy="132" rx="30" ry="5" fill="rgba(59,42,29,.12)"/>
+                <path d="M49 38h22c0 11 13 19 13 38 0 21-11 33-24 33S36 97 36 76c0-19 13-27 13-38z" fill="#FBF5E6" stroke="#172E2C" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M47 58c8 5 18 5 26 0 4 7 8 13 8 20 0 18-9 27-21 27S39 96 39 78c0-7 4-13 8-20z" fill="#F3E3C3"/>
+                <path d="M45 58c9 6 21 6 30 0" stroke="#FFF9EC" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M70 40l19-13 5 21z" fill="#F2B544" stroke="#172E2C" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M78 36l9 7M82 32l8 6" stroke="#C98A2E" stroke-width="1.4"/>
+                <circle cx="52" cy="44" r="6" fill="#C0392B" stroke="#172E2C" stroke-width="2.2"/>
+                <path d="M52 38c1-5 4-7 8-8" stroke="#172E2C" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <rect x="60" y="12" width="5" height="38" rx="2.5" fill="#2C7A74" transform="rotate(-8 62.5 31)"/>
+                <path d="M39 24c4-8 14-8 18 0z" fill="#E2725B" stroke="#172E2C" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M48 24v18" stroke="#172E2C" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="cocktail-body">
+              <div class="cocktail-top">
+                <h3 class="cocktail-name">Piña Colada</h3>
+                <span class="cocktail-price">11 €</span>
+              </div>
+              <p class="cocktail-ing">Rhum, ananas frais, lait de coco.</p>
+              <p class="cocktail-tag">Le goût du sunset</p>
+            </div>
+          </article>
+
+          <!-- Planteur -->
+          <article class="cocktail-card reveal">
+            <div class="cocktail-art">
+              <svg viewBox="0 0 120 150" role="img" aria-label="Planteur">
+                <defs>
+                  <linearGradient id="planteurGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#F2B544"/>
+                    <stop offset=".5" stop-color="#E08A3C"/>
+                    <stop offset="1" stop-color="#C0392B"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="60" cy="131" rx="31" ry="5" fill="rgba(59,42,29,.12)"/>
+                <path d="M40 40h40l-4 84a8 8 0 0 1-8 7H52a8 8 0 0 1-8-7z" fill="#FBF5E6" stroke="#172E2C" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M43 56h34l-3 66a6 6 0 0 1-6 6H52a6 6 0 0 1-6-6z" fill="url(#planteurGrad)"/>
+                <path d="M43 56h34" stroke="#172E2C" stroke-width="2.6"/>
+                <circle cx="47" cy="45" r="10" fill="#E08A3C" stroke="#172E2C" stroke-width="2.4"/>
+                <path d="M47 36v18M38 45h18M40 38l14 14M54 38L40 52" stroke="#F8EBD5" stroke-width="1.4"/>
+                <circle cx="64" cy="116" r="5" fill="#C0392B" stroke="#172E2C" stroke-width="1.8"/>
+                <rect x="66" y="20" width="5" height="36" rx="2.5" fill="#E2725B" transform="rotate(9 68.5 38)"/>
+              </svg>
+            </div>
+            <div class="cocktail-body">
+              <div class="cocktail-top">
+                <h3 class="cocktail-name">Planteur</h3>
+                <span class="cocktail-price">10 €</span>
+              </div>
+              <p class="cocktail-ing">Rhum ambré, orange, ananas, grenadine.</p>
+              <p class="cocktail-tag">Généreux &amp; fruité</p>
+            </div>
+          </article>
+
+          <!-- Punch coco -->
+          <article class="cocktail-card reveal">
+            <div class="cocktail-art">
+              <svg viewBox="0 0 120 150" role="img" aria-label="Punch coco">
+                <ellipse cx="60" cy="128" rx="37" ry="6" fill="rgba(59,42,29,.12)"/>
+                <circle cx="60" cy="90" r="36" fill="#7A4A30" stroke="#172E2C" stroke-width="2.6"/>
+                <path d="M27 96c4 15 17 26 33 26s29-11 33-26" fill="none" stroke="#5E3623" stroke-width="2" opacity=".6"/>
+                <ellipse cx="60" cy="70" rx="28" ry="9" fill="#F8EBD5" stroke="#172E2C" stroke-width="2.4"/>
+                <ellipse cx="60" cy="70" rx="22" ry="6.5" fill="#F3E3C3"/>
+                <circle cx="49" cy="98" r="3" fill="#3B2A1D"/>
+                <circle cx="60" cy="102" r="3" fill="#3B2A1D"/>
+                <circle cx="71" cy="98" r="3" fill="#3B2A1D"/>
+                <rect x="64" y="30" width="5" height="42" rx="2.5" fill="#E2725B" transform="rotate(10 66.5 51)"/>
+                <path d="M78 66l17-11 4 19z" fill="#F2B544" stroke="#172E2C" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M52 66c-2-8 2-13 8-15-1 7-3 12-8 15z" fill="#5C8F4E" stroke="#172E2C" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div class="cocktail-body">
+              <div class="cocktail-top">
+                <h3 class="cocktail-name">Punch coco</h3>
+                <span class="cocktail-price">11 €</span>
+              </div>
+              <p class="cocktail-ing">Rhum, coco, ananas, citron vert. Servi dans sa noix.</p>
+              <p class="cocktail-tag">La spéciale du bar</p>
+            </div>
+          </article>
+
+          <!-- Virgin Colada -->
+          <article class="cocktail-card reveal">
+            <div class="cocktail-art">
+              <svg viewBox="0 0 120 150" role="img" aria-label="Virgin Colada">
+                <ellipse cx="60" cy="131" rx="31" ry="5" fill="rgba(59,42,29,.12)"/>
+                <path d="M40 40h40l-4 84a8 8 0 0 1-8 7H52a8 8 0 0 1-8-7z" fill="#FBF5E6" stroke="#172E2C" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M43 54h34l-3 68a6 6 0 0 1-6 6H52a6 6 0 0 1-6-6z" fill="#F3E3C3"/>
+                <path d="M43 54h34" stroke="#172E2C" stroke-width="2.6"/>
+                <path d="M66 38l18-12 5 20z" fill="#F2B544" stroke="#172E2C" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M74 34l8 6M78 30l8 6" stroke="#C98A2E" stroke-width="1.4"/>
+                <rect x="52" y="20" width="5" height="36" rx="2.5" fill="#2C7A74" transform="rotate(-8 54.5 38)"/>
+                <ellipse cx="60" cy="50" rx="6" ry="2.8" fill="#5C8F4E" transform="rotate(-30 60 50)"/>
+                <ellipse cx="68" cy="56" rx="5.5" ry="2.6" fill="#4F7F43" transform="rotate(24 68 56)"/>
+                <circle cx="58" cy="80" r="1.7" fill="#FFF9EC" opacity=".7"/>
+                <circle cx="68" cy="92" r="1.5" fill="#FFF9EC" opacity=".7"/>
+              </svg>
+            </div>
+            <div class="cocktail-body">
+              <div class="cocktail-top">
+                <h3 class="cocktail-name">Virgin Colada</h3>
+                <span class="cocktail-price">7 €</span>
+              </div>
+              <p class="cocktail-ing">Ananas, coco, citron vert, sans alcool.</p>
+              <p class="cocktail-tag">Sans alcool</p>
+            </div>
+          </article>
+
         </div>
 
-        <div class="menu-grid" id="menuGrid">
+        <p class="cocktails-note">
+          Cocktails servis de 17h à minuit. Demandez notre collection de rhums arrangés maison.<br>
+          L'abus d'alcool est dangereux pour la santé, à consommer avec modération.
+        </p>
+      </div>
 
-          <article class="dish-card reveal" data-category="entrees">
-            <figure class="dish-media">
-              <img src="assets/img/dish-accras.webp" alt="Accras de morue dorés accompagnés d'une sauce créole" width="900" height="675" loading="lazy">
-              <span class="dish-badge">Fait maison</span>
-            </figure>
-            <div class="dish-body">
-              <p class="dish-cat">Entrée · Poisson</p>
-              <h3 class="dish-name">Accras du Capitaine</h3>
-              <p class="dish-desc">
-                Beignets de morue faits maison, parfumés aux herbes et aux épices,
-                accompagnés d'une sauce créole légèrement relevée.
-              </p>
-              <span class="dish-tag">Poisson</span>
-            </div>
-          </article>
-
-          <article class="dish-card reveal" data-category="entrees" style="--d:.08s">
-            <figure class="dish-media">
-              <img src="assets/img/dish-plantain.webp" alt="Croustillants de banane plantain dorés" width="900" height="675" loading="lazy">
-              <span class="dish-badge">Fait maison</span>
-            </figure>
-            <div class="dish-body">
-              <p class="dish-cat">Entrée · Végétarien</p>
-              <h3 class="dish-name">Croustillants des Tropiques</h3>
-              <p class="dish-desc">
-                Bouchées croustillantes de banane plantain, fromage fondant
-                et épices douces, accompagnées d'une sauce mangue-piment.
-              </p>
-              <span class="dish-tag">Végétarien</span>
-            </div>
-          </article>
-
-          <article class="dish-card reveal" data-category="plats">
-            <figure class="dish-media">
-              <img src="assets/img/dish-poisson.webp" alt="Filet de poisson grillé, riz créole et légumes de saison" width="900" height="675" loading="lazy">
-              <span class="dish-badge">Fait maison</span>
-            </figure>
-            <div class="dish-body">
-              <p class="dish-cat">Plat · Poisson</p>
-              <h3 class="dish-name">Le Butin des Mers</h3>
-              <p class="dish-desc">
-                Filet de poisson grillé, marinade citron vert et coriandre,
-                riz créole et légumes de saison aux épices des Caraïbes.
-              </p>
-              <span class="dish-tag">Poisson</span>
-            </div>
-          </article>
-
-          <article class="dish-card reveal" data-category="plats" style="--d:.08s">
-            <figure class="dish-media">
-              <img src="assets/img/dish-porc.webp" alt="Travers de porc caramélisés sauce barbecue à la goyave" width="900" height="675" loading="lazy">
-              <span class="dish-badge">Fait maison</span>
-            </figure>
-            <div class="dish-body">
-              <p class="dish-cat">Plat · Porc</p>
-              <h3 class="dish-name">Le Festin du Pirate</h3>
-              <p class="dish-desc">
-                Travers de porc marinés aux épices créoles, cuits lentement
-                et nappés d'une sauce barbecue maison à la goyave,
-                accompagnés de patates douces rôties.
-              </p>
-              <span class="dish-tag">Porc</span>
-            </div>
-          </article>
-
-          <article class="dish-card reveal" data-category="plats" style="--d:.16s">
-            <figure class="dish-media">
-              <img src="assets/img/dish-vegetarien.webp" alt="Colombo de légumes et pois chiches au lait de coco" width="900" height="675" loading="lazy">
-              <span class="dish-badge">Fait maison</span>
-            </figure>
-            <div class="dish-body">
-              <p class="dish-cat">Plat · Végétarien</p>
-              <h3 class="dish-name">Le Jardin des Antilles</h3>
-              <p class="dish-desc">
-                Colombo de légumes et pois chiches, lait de coco,
-                gingembre et épices douces, servi avec un riz parfumé.
-              </p>
-              <span class="dish-tag">Végétarien</span>
-            </div>
-          </article>
-
-          <article class="dish-card reveal" data-category="desserts">
-            <figure class="dish-media">
-              <img src="assets/img/dish-dessert.webp" alt="Ananas rôti, mangue fraîche et crumble croustillant à la noix de coco" width="900" height="675" loading="lazy">
-              <span class="dish-badge">Fait maison</span>
-            </figure>
-            <div class="dish-body">
-              <p class="dish-cat">Dessert · Fruits exotiques</p>
-              <h3 class="dish-name">Le Trésor des Îles</h3>
-              <p class="dish-desc">
-                Ananas rôti au miel et à la vanille, mangue fraîche,
-                passion et crumble croustillant à la noix de coco.
-              </p>
-              <span class="dish-tag">Fruits exotiques</span>
-            </div>
-          </article>
-
-          <article class="dish-card reveal" data-category="desserts" style="--d:.08s">
-            <figure class="dish-media">
-              <img src="assets/img/dish-chocolat.webp" alt="Moelleux au chocolat au cœur fondant et crème vanillée" width="900" height="675" loading="lazy">
-              <span class="dish-badge">Fait maison</span>
-            </figure>
-            <div class="dish-body">
-              <p class="dish-cat">Dessert · Chocolat</p>
-              <h3 class="dish-name">Le Fondant du Corsaire</h3>
-              <p class="dish-desc">
-                Moelleux au chocolat fait maison, cœur fondant
-                et crème légère à la vanille.
-              </p>
-              <span class="dish-tag">Chocolat</span>
-            </div>
-          </article>
-
-        </div>
-
-        <div class="menu-foot reveal">
-          <p class="menu-note">Tous nos plats sont préparés sur place, de l'entrée au dessert.</p>
-          <a class="btn btn--gold" href="#reservation">Réserver ma table</a>
-        </div>
+      <div class="cocktail-sea" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path d="M0 58c120-38 240-38 360 0s240 38 360 0 240-38 360 0 240 38 360 0v62H0z" fill="currentColor"/>
+          <path d="M0 78c120-28 240-28 360 0s240 28 360 0 240-28 360 0 240 28 360 0v42H0z" fill="currentColor" opacity=".55"/>
+        </svg>
       </div>
     </section>
 
@@ -617,6 +1028,7 @@
           <li><a href="#home">Accueil</a></li>
           <li><a href="#univers">Notre univers</a></li>
           <li><a href="#menu">La carte</a></li>
+          <li><a href="#cocktails">Cocktails</a></li>
           <li><a href="#restaurant">Le restaurant</a></li>
           <li><a href="#reservation">Réservation</a></li>
         </ul>
