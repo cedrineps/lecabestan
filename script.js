@@ -245,7 +245,7 @@
      5. Lien de navigation actif
      ------------------------------------------------------------------ */
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
-  const sections = ["home", "univers", "menu", "restaurant", "reservation"]
+  const sections = ["home", "univers", "menu", "cocktails", "restaurant", "reservation"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -419,6 +419,236 @@
 
     if (typeof menuDesktop.addEventListener === "function") {
       menuDesktop.addEventListener("change", setupMenu);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     6b. Cocktails — plateau tournant façon carrousel
+     ------------------------------------------------------------------ */
+  const cocktailStage = document.getElementById("cocktailStage");
+  const cocktailOrbit = document.getElementById("cocktailOrbit");
+  const cocktailSpokes = document.getElementById("cocktailPlatterSpokes");
+  const cocktailPrev = document.getElementById("cocktailPrev");
+  const cocktailNext = document.getElementById("cocktailNext");
+  const cocktailDots = document.getElementById("cocktailDots");
+  const cocktailPanel = document.getElementById("cocktailPanel");
+  const panelName = document.getElementById("cocktailPanelName");
+  const panelPrice = document.getElementById("cocktailPanelPrice");
+  const panelIng = document.getElementById("cocktailPanelIng");
+  const panelTag = document.getElementById("cocktailPanelTag");
+  const panelCounter = document.getElementById("cocktailPanelCounter");
+
+  const cocktailOrbs = cocktailOrbit
+    ? Array.from(cocktailOrbit.querySelectorAll(".cocktail-orb"))
+    : [];
+
+  if (cocktailStage && cocktailOrbs.length) {
+    const count = cocktailOrbs.length;
+    const FRONT_OFFSET = 0.34; // léger décalage avant-droit vers la fiche détails
+    let activeIndex = 0;
+    let virtualAngle = 0;
+    let targetAngle = 0;
+    let animFrame = null;
+    let panelTimer = null;
+
+    const mod = (n, m) => ((n % m) + m) % m;
+
+    function buildCocktailDots() {
+      if (!cocktailDots) return;
+      cocktailDots.innerHTML = "";
+      cocktailOrbs.forEach((orb, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "cocktail-dot";
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", `Afficher ${orb.dataset.name || `cocktail ${i + 1}`}`);
+        dot.addEventListener("click", () => selectCocktail(i));
+        cocktailDots.appendChild(dot);
+      });
+    }
+
+    function updateCocktailPanel(index) {
+      const orb = cocktailOrbs[index];
+      if (!orb) return;
+
+      const applyText = () => {
+        if (panelName) panelName.textContent = orb.dataset.name || "";
+        if (panelPrice) panelPrice.textContent = orb.dataset.price || "";
+        if (panelIng) panelIng.textContent = orb.dataset.ing || "";
+        if (panelTag) panelTag.textContent = orb.dataset.tag || "";
+        if (panelCounter) {
+          panelCounter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
+        }
+      };
+
+      if (cocktailPanel && !prefersReducedMotion) {
+        cocktailPanel.classList.add("is-updating");
+        window.clearTimeout(panelTimer);
+        panelTimer = window.setTimeout(() => {
+          applyText();
+          cocktailPanel.classList.remove("is-updating");
+        }, 90);
+      } else {
+        applyText();
+      }
+    }
+
+    function updateCocktailStates(index) {
+      cocktailOrbs.forEach((orb, i) => {
+        const isCurrent = i === index;
+        orb.classList.toggle("is-active", isCurrent);
+        orb.setAttribute("aria-pressed", String(isCurrent));
+      });
+
+      if (cocktailDots) {
+        Array.from(cocktailDots.children).forEach((dot, i) => {
+          const isCurrent = i === index;
+          dot.classList.toggle("is-active", isCurrent);
+          dot.setAttribute("aria-selected", String(isCurrent));
+        });
+      }
+    }
+
+    function renderPlatter(anglePos) {
+      const width = cocktailStage.clientWidth || 540;
+      const height = cocktailStage.clientHeight || 380;
+      const rx = width * 0.34;
+      const ry = height * 0.21;
+
+      if (cocktailSpokes) {
+        cocktailSpokes.style.transform = `rotate(${-anglePos * (360 / count)}deg)`;
+      }
+
+      cocktailOrbs.forEach((orb, i) => {
+        const theta = ((i - anglePos) * Math.PI * 2) / count + FRONT_OFFSET;
+        const x = Math.sin(theta) * rx;
+        const y = Math.cos(theta) * ry;
+        const depth = (Math.cos(theta - FRONT_OFFSET) + 1) / 2;
+        const scale = 0.52 + Math.pow(depth, 1.35) * 0.58;
+        const z = Math.round(depth * 100);
+        const opacity = 0.72 + depth * 0.28;
+        const brightness = 0.78 + depth * 0.22;
+
+        orb.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -58%) scale(${scale.toFixed(4)})`;
+        orb.style.zIndex = String(z);
+        orb.style.opacity = opacity.toFixed(3);
+        orb.style.filter = `brightness(${brightness.toFixed(3)})`;
+      });
+    }
+
+    function animatePlatter() {
+      const diff = targetAngle - virtualAngle;
+      if (prefersReducedMotion || Math.abs(diff) < 0.002) {
+        virtualAngle = targetAngle;
+        renderPlatter(virtualAngle);
+        animFrame = null;
+        return;
+      }
+
+      virtualAngle += diff * 0.14;
+      renderPlatter(virtualAngle);
+      animFrame = window.requestAnimationFrame(animatePlatter);
+    }
+
+    function startPlatterAnimation() {
+      if (!animFrame) {
+        animFrame = window.requestAnimationFrame(animatePlatter);
+      }
+    }
+
+    function stepPlatter(delta) {
+      targetAngle += delta;
+      activeIndex = mod(Math.round(targetAngle), count);
+      updateCocktailStates(activeIndex);
+      updateCocktailPanel(activeIndex);
+      startPlatterAnimation();
+    }
+
+    function selectCocktail(nextIndex) {
+      const currentWrapped = mod(Math.round(targetAngle), count);
+      let delta = mod(nextIndex - currentWrapped, count);
+      if (delta > count / 2) delta -= count;
+      stepPlatter(delta);
+    }
+
+    buildCocktailDots();
+    updateCocktailStates(0);
+    updateCocktailPanel(0);
+    renderPlatter(0);
+
+    cocktailOrbs.forEach((orb, i) => {
+      orb.addEventListener("click", () => {
+        if (suppressClick) return;
+        selectCocktail(i);
+      });
+    });
+
+    if (cocktailPrev) cocktailPrev.addEventListener("click", () => stepPlatter(-1));
+    if (cocktailNext) cocktailNext.addEventListener("click", () => stepPlatter(1));
+
+    cocktailStage.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepPlatter(1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepPlatter(-1);
+      }
+    });
+
+    // Rotation tactile / glisser-déposer sur le plateau
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartAngle = 0;
+    let suppressClick = false;
+
+    cocktailStage.addEventListener("pointerdown", (event) => {
+      if (event.button && event.button !== 0) return;
+      isDragging = true;
+      suppressClick = false;
+      dragStartX = event.clientX;
+      dragStartAngle = targetAngle;
+      cocktailStage.classList.add("is-dragging");
+    });
+
+    window.addEventListener("pointermove", (event) => {
+      if (!isDragging) return;
+      const dx = event.clientX - dragStartX;
+      if (Math.abs(dx) > 8) suppressClick = true;
+      const stageWidth = cocktailStage.clientWidth || 500;
+      targetAngle = dragStartAngle - (dx / stageWidth) * 2.4;
+      virtualAngle = targetAngle;
+      renderPlatter(virtualAngle);
+
+      const nearest = mod(Math.round(targetAngle), count);
+      if (nearest !== activeIndex) {
+        activeIndex = nearest;
+        updateCocktailStates(activeIndex);
+        updateCocktailPanel(activeIndex);
+      }
+    });
+
+    const endDrag = () => {
+      if (!isDragging) return;
+      isDragging = false;
+      cocktailStage.classList.remove("is-dragging");
+      targetAngle = Math.round(targetAngle);
+      activeIndex = mod(targetAngle, count);
+      updateCocktailStates(activeIndex);
+      updateCocktailPanel(activeIndex);
+      startPlatterAnimation();
+      window.setTimeout(() => {
+        suppressClick = false;
+      }, 60);
+    };
+
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => renderPlatter(virtualAngle)).observe(cocktailStage);
+    } else {
+      window.addEventListener("resize", () => renderPlatter(virtualAngle));
     }
   }
 

@@ -1082,6 +1082,13 @@ button { font: inherit; }
   text-transform: uppercase;
   color: var(--terra);
 }
+.page-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
 .page-title {
   margin: 0 0 1rem;
   font-family: var(--font-display);
@@ -1089,6 +1096,17 @@ button { font: inherit; }
   font-weight: 500;
   line-height: 1.2;
   color: #2E2116;
+}
+.page-title-row .page-title { margin: 0; }
+.page-price {
+  flex: none;
+  font-family: var(--font-hand);
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--terra);
+  white-space: nowrap;
 }
 .composition-label {
   margin: 0 0 .3rem;
@@ -1523,121 +1541,343 @@ button { font: inherit; }
   background: #E2725B;
 }
 
-.cocktail-grid {
+.cocktail-showcase {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.1rem, 2.2vw, 1.8rem);
-  max-width: 1080px;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, .88fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  max-width: 1120px;
   margin: 0 auto;
 }
 
-.cocktail-card {
-  --tilt: 0deg;
-  position: relative;
+.cocktail-carousel {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  background: #FCF7EA;
-  border: 1px solid rgba(44, 122, 116, .16);
-  border-radius: 4px;
-  box-shadow:
-    0 22px 34px -26px rgba(60, 40, 20, .65),
-    0 2px 5px rgba(0, 0, 0, .05);
-  rotate: var(--tilt);
-  transition: rotate .45s var(--ease), transform .45s var(--ease), box-shadow .45s var(--ease);
+  align-items: center;
 }
-.cocktail-card:nth-child(3n + 1) { --tilt: -.7deg; }
-.cocktail-card:nth-child(3n + 2) { --tilt: .5deg; }
-.cocktail-card:nth-child(3n) { --tilt: -.3deg; }
-.cocktail-card:hover {
-  rotate: 0deg;
-  transform: translateY(-7px);
-  box-shadow:
-    0 34px 46px -28px rgba(60, 40, 20, .7),
-    0 4px 8px rgba(0, 0, 0, .06);
-}
-.js .cocktail-card.reveal.is-visible { transform: none; }
-.js .cocktail-card.reveal.is-visible:hover { transform: translateY(-7px); }
 
-.cocktail-art {
+.cocktail-platter-stage {
   position: relative;
-  display: grid;
-  place-items: center;
-  height: clamp(150px, 15vw, 180px);
-  background:
-    radial-gradient(circle at 50% 66%, rgba(242, 181, 68, .3), transparent 52%),
-    repeating-linear-gradient(90deg, rgba(44, 122, 116, .055) 0 2px, transparent 2px 22px);
-  border-bottom: 1px dashed rgba(120, 90, 50, .3);
+  width: 100%;
+  height: clamp(330px, 36vw, 440px);
+  user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
 }
-.cocktail-art::before {
-  content: "";
+.cocktail-platter-stage.is-dragging { cursor: grabbing; }
+.cocktail-platter-stage:focus-visible {
+  outline: 2px solid var(--terra);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+/* Sous-plat tressé sous le plateau */
+.cocktail-platter-mat {
   position: absolute;
-  top: 50%;
   left: 50%;
-  width: clamp(92px, 9vw, 112px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
+  top: 61%;
+  width: 92%;
+  aspect-ratio: 1.92 / 1;
+  transform: translate(-50%, -46%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(246, 200, 104, .85) 0 42%, rgba(246, 200, 104, 0) 70%);
-}
-.cocktail-art svg {
-  position: relative;
-  z-index: 1;
-  width: clamp(86px, 8vw, 102px);
-  height: auto;
-  filter: drop-shadow(0 8px 8px rgba(60, 40, 20, .14));
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(96, 62, 32, .26) 0 4px,
+      rgba(196, 152, 92, .32) 4px 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(74, 46, 22, .2) 0 4px,
+      rgba(222, 184, 122, .32) 4px 8px
+    ),
+    #B88A52;
+  border: 2px solid rgba(92, 58, 28, .42);
+  box-shadow: 0 26px 46px -20px rgba(38, 24, 12, .55);
+  pointer-events: none;
 }
 
-.cocktail-body {
+/* Plateau rond en céramique posé sur le sous-plat */
+.cocktail-platter-disc {
+  position: absolute;
+  left: 50%;
+  top: 59%;
+  width: 84%;
+  aspect-ratio: 1.95 / 1;
+  transform: translate(-50%, -47%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 48% 36%,
+    #FFFDF8 0%,
+    #F5EAD4 62%,
+    #DFCCA7 100%
+  );
+  box-shadow:
+    0 15px 0 -3px #D2BD97,
+    0 24px 40px -14px rgba(38, 24, 12, .45),
+    inset 0 4px 10px rgba(255, 255, 255, .95),
+    inset 0 -10px 18px rgba(136, 98, 52, .16);
+  pointer-events: none;
+}
+
+.cocktail-platter-rim {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 132, 82, .28);
+  box-shadow: inset 0 2px 6px rgba(136, 98, 52, .1);
+}
+
+.cocktail-platter-spokes {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(166, 75, 42, .08) 0deg 1deg,
+      transparent 1deg 60deg
+    );
+  border: 1px dashed rgba(166, 75, 42, .16);
+  will-change: transform;
+}
+
+/* Cocktails disposés en orbite sur le plateau */
+.cocktail-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cocktail-orb {
+  position: absolute;
+  left: 50%;
+  top: 53%;
   display: flex;
-  flex: 1;
   flex-direction: column;
-  padding: 1.15rem 1.25rem 1.3rem;
+  align-items: center;
+  gap: .4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform, opacity;
+  transform-origin: center center;
 }
 
-.cocktail-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .8rem;
-  margin-bottom: .35rem;
+.cocktail-orb:focus-visible {
+  outline: none;
 }
-.cocktail-name {
-  margin: 0;
+.cocktail-orb:focus-visible .cocktail-orb-frame {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.cocktail-orb-frame {
+  position: relative;
+  display: block;
+  width: clamp(138px, 15.5vw, 196px);
+  aspect-ratio: 4 / 3;
+  padding: 5px;
+  border-radius: 10px;
+  background: #FFFBF2;
+  border: 1px solid rgba(120, 86, 48, .28);
+  box-shadow:
+    0 18px 26px -14px rgba(30, 18, 8, .65),
+    0 3px 8px rgba(0, 0, 0, .14);
+  overflow: hidden;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.cocktail-orb-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cocktail-orb.is-active .cocktail-orb-frame {
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 24px 38px -14px rgba(24, 14, 6, .72),
+    0 0 0 4px rgba(216, 154, 67, .24);
+}
+
+.cocktail-orb-label {
+  padding: .22rem .65rem;
+  border-radius: 3px;
+  background: rgba(34, 22, 14, .88);
+  color: var(--cream);
   font-family: var(--font-display);
-  font-size: clamp(.98rem, 1.15vw, 1.1rem);
+  font-size: .64rem;
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: .01em;
-  color: #2A2118;
-}
-.cocktail-price {
-  flex: none;
-  font-family: var(--font-hand);
-  font-size: 1.55rem;
-  line-height: 1;
-  color: var(--terra);
+  letter-spacing: .08em;
+  text-transform: uppercase;
   white-space: nowrap;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .5);
+  transition: background-color .2s ease, color .2s ease, opacity .2s ease;
 }
-.cocktail-ing {
-  margin: 0 0 .95rem;
-  font-size: .82rem;
-  line-height: 1.6;
-  color: rgba(59, 42, 29, .75);
+
+.cocktail-orb.is-active .cocktail-orb-label {
+  background: var(--green);
+  color: var(--gold-soft);
 }
-.cocktail-tag {
-  margin: auto 0 0;
+
+/* Contrôles de rotation du plateau */
+.cocktail-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .9rem;
+  margin-top: 1.2rem;
+}
+
+.cocktail-turn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .55rem 1.1rem;
+  border: 1px solid rgba(59, 42, 29, .26);
+  border-radius: 3px;
+  background: rgba(255, 252, 245, .78);
+  color: #2A2118;
   font-family: var(--font-display);
-  font-size: .52rem;
+  font-size: .64rem;
   font-weight: 600;
   letter-spacing: .16em;
   text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.cocktail-turn-btn:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--cream);
+  transform: translateY(-1px);
+}
+
+.cocktail-dots {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+}
+.cocktail-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.cocktail-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(59, 42, 29, .26);
+  transition: transform .18s ease, background-color .18s ease;
+}
+.cocktail-dot.is-active::before {
+  background: var(--terra);
+  transform: scale(1.45);
+}
+
+/* Fiche détaillée à droite du plateau */
+.cocktail-panel {
+  position: relative;
+  padding: clamp(1.6rem, 3.2vw, 2.5rem);
+  background: linear-gradient(175deg, #FCF6E8 0%, #F1E0BD 100%);
+  border: 1px solid rgba(166, 75, 42, .24);
+  border-radius: 6px;
+  box-shadow: 0 28px 54px -32px rgba(42, 26, 14, .52);
+  color: #2A2118;
+  transition: opacity .16s ease, transform .16s ease;
+}
+.cocktail-panel.is-updating {
+  opacity: .72;
+  transform: translateY(3px);
+}
+
+.cocktail-panel-meta {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .85rem;
+  font-family: var(--font-display);
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: #2C7A74;
 }
-.cocktail-tag::before {
-  content: "•";
-  margin-right: .4rem;
-  color: #E2725B;
+
+.cocktail-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cocktail-panel-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #2A2118;
+}
+
+.cocktail-panel-price {
+  flex: none;
+  font-family: var(--font-hand);
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--terra);
+  white-space: nowrap;
+}
+
+.cocktail-panel-divider {
+  width: 100%;
+  height: 1px;
+  margin: 1.15rem 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(120, 90, 50, .4) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.cocktail-panel-label {
+  margin: 0 0 .35rem;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--terra);
+}
+
+.cocktail-panel-ing {
+  margin: 0 0 1.4rem;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.3vw, 1.14rem);
+  line-height: 1.75;
+  color: rgba(42, 33, 24, .9);
+}
+
+.cocktail-panel-hint {
+  margin: 0;
+  font-size: .78rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: rgba(59, 42, 29, .62);
 }
 
 .cocktails-note {
@@ -1653,7 +1893,12 @@ button { font: inherit; }
 }
 
 @media (max-width: 960px) {
-  .cocktail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cocktail-showcase {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    max-width: 640px;
+  }
+  .cocktail-platter-stage { height: clamp(310px, 54vw, 410px); }
   .cocktail-palm { width: 200px; }
   .cocktail-palm--left { top: 3%; left: -60px; }
   .cocktail-palm--right { right: -60px; }
@@ -1661,19 +1906,12 @@ button { font: inherit; }
 
 @media (max-width: 620px) {
   .cocktails { padding-top: 4.5rem; }
-  .cocktail-grid { grid-template-columns: 1fr; gap: 1rem; max-width: 460px; }
-  .cocktail-card { display: grid; grid-template-columns: 116px 1fr; }
-  .cocktail-art {
-    height: 100%;
-    min-height: 132px;
-    border-bottom: 0;
-    border-right: 1px dashed rgba(120, 90, 50, .28);
-  }
-  .cocktail-art svg { width: 76px; }
-  .cocktail-art::before { width: 88px; }
-  .cocktail-body { padding: .95rem 1.1rem 1rem; }
-  .cocktail-name { font-size: 1rem; }
-  .cocktail-price { font-size: 1.4rem; }
+  .cocktail-platter-stage { height: clamp(250px, 68vw, 320px); }
+  .cocktail-orb-frame { width: clamp(104px, 28vw, 140px); padding: 4px; border-radius: 8px; }
+  .cocktail-orb-label { font-size: .56rem; padding: .18rem .5rem; }
+  .cocktail-controls { gap: .45rem; }
+  .cocktail-turn-btn { padding: .5rem .8rem; font-size: .58rem; }
+  .cocktail-dot { width: 22px; }
   .cocktail-palm { width: 160px; opacity: .1; }
   .cocktail-sun { width: 220px; }
 }

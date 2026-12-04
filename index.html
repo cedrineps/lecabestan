@@ -332,7 +332,10 @@
 
               <section class="page page--right">
                 <p class="page-kicker">Entrée · Poisson</p>
-                <h3 class="page-title">Accras du Capitaine</h3>
+                <div class="page-title-row">
+                  <h3 class="page-title">Accras du Capitaine</h3>
+                  <span class="page-price">11 €</span>
+                </div>
                 <p class="composition-label">Composition</p>
                 <p class="page-desc">
                   Beignets de morue faits maison, parfumés aux herbes et aux épices,
@@ -371,7 +374,10 @@
 
               <section class="page page--right">
                 <p class="page-kicker">Entrée · Végétarien</p>
-                <h3 class="page-title">Croustillants des Tropiques</h3>
+                <div class="page-title-row">
+                  <h3 class="page-title">Croustillants des Tropiques</h3>
+                  <span class="page-price">10 €</span>
+                </div>
                 <p class="composition-label">Composition</p>
                 <p class="page-desc">
                   Bouchées croustillantes de banane plantain, fromage fondant
@@ -410,7 +416,10 @@
 
               <section class="page page--right">
                 <p class="page-kicker">Plat · Poisson</p>
-                <h3 class="page-title">Le Butin des Mers</h3>
+                <div class="page-title-row">
+                  <h3 class="page-title">Le Butin des Mers</h3>
+                  <span class="page-price">24 €</span>
+                </div>
                 <p class="composition-label">Composition</p>
                 <p class="page-desc">
                   Filet de poisson grillé, marinade citron vert et coriandre,
@@ -447,7 +456,10 @@
 
               <section class="page page--right">
                 <p class="page-kicker">Plat · Porc</p>
-                <h3 class="page-title">Le Festin du Pirate</h3>
+                <div class="page-title-row">
+                  <h3 class="page-title">Le Festin du Pirate</h3>
+                  <span class="page-price">22 €</span>
+                </div>
                 <p class="composition-label">Composition</p>
                 <p class="page-desc">
                   Travers de porc marinés aux épices créoles, cuits lentement
@@ -487,7 +499,10 @@
 
               <section class="page page--right">
                 <p class="page-kicker">Plat · Végétarien</p>
-                <h3 class="page-title">Le Jardin des Antilles</h3>
+                <div class="page-title-row">
+                  <h3 class="page-title">Le Jardin des Antilles</h3>
+                  <span class="page-price">19 €</span>
+                </div>
                 <p class="composition-label">Composition</p>
                 <p class="page-desc">
                   Colombo de légumes et pois chiches, lait de coco,
@@ -524,7 +539,10 @@
 
               <section class="page page--right">
                 <p class="page-kicker">Dessert · Fruits exotiques</p>
-                <h3 class="page-title">Le Trésor des Îles</h3>
+                <div class="page-title-row">
+                  <h3 class="page-title">Le Trésor des Îles</h3>
+                  <span class="page-price">9 €</span>
+                </div>
                 <p class="composition-label">Composition</p>
                 <p class="page-desc">
                   Ananas rôti au miel et à la vanille, mangue fraîche,
@@ -563,7 +581,10 @@
 
               <section class="page page--right">
                 <p class="page-kicker">Dessert · Chocolat</p>
-                <h3 class="page-title">Le Fondant du Corsaire</h3>
+                <div class="page-title-row">
+                  <h3 class="page-title">Le Fondant du Corsaire</h3>
+                  <span class="page-price">9 €</span>
+                </div>
                 <p class="composition-label">Composition</p>
                 <p class="page-desc">
                   Moelleux au chocolat fait maison, cœur fondant
@@ -654,174 +675,173 @@
           <p class="cocktails-happy">Happy hour · 17h – 19h</p>
         </header>
 
-        <div class="cocktail-grid">
-
-          <!-- Ti' Punch -->
-          <article class="cocktail-card reveal">
-            <div class="cocktail-art">
-              <svg viewBox="0 0 120 150" role="img" aria-label="Ti' Punch">
-                <ellipse cx="60" cy="131" rx="33" ry="5" fill="rgba(59,42,29,.12)"/>
-                <path d="M34 52h52l-5 66a9 9 0 0 1-9 8H48a9 9 0 0 1-9-8z" fill="#FBF5E6" stroke="#172E2C" stroke-width="2.6" stroke-linejoin="round"/>
-                <path d="M38 70h44l-4 47a7 7 0 0 1-7 6H49a7 7 0 0 1-7-6z" fill="#D89A43"/>
-                <path d="M38 70h44" stroke="#172E2C" stroke-width="2.6"/>
-                <rect x="50" y="80" width="12" height="11" rx="2" fill="#F8EBD5" opacity=".45" transform="rotate(-8 56 85)"/>
-                <rect x="64" y="94" width="11" height="10" rx="2" fill="#F8EBD5" opacity=".35" transform="rotate(10 69 99)"/>
-                <circle cx="79" cy="54" r="12" fill="#8FBF6A" stroke="#172E2C" stroke-width="2.6"/>
-                <path d="M79 44v20M69 54h20M72 47l14 14M86 47L72 61" stroke="#F8EBD5" stroke-width="1.5"/>
-                <rect x="53" y="30" width="5" height="30" rx="2.5" fill="#A64B2A" transform="rotate(12 55.5 45)"/>
-              </svg>
-            </div>
-            <div class="cocktail-body">
-              <div class="cocktail-top">
-                <h3 class="cocktail-name">Ti' Punch</h3>
-                <span class="cocktail-price">9 €</span>
+        <div class="cocktail-showcase reveal">
+          <!-- Plateau tournant à gauche -->
+          <div class="cocktail-carousel" id="cocktailCarousel">
+            <div
+              class="cocktail-platter-stage"
+              id="cocktailStage"
+              tabindex="0"
+              aria-roledescription="carrousel"
+              aria-label="Plateau tournant des cocktails">
+              <div class="cocktail-platter-mat" aria-hidden="true"></div>
+              <div class="cocktail-platter-disc" aria-hidden="true">
+                <span class="cocktail-platter-rim"></span>
+                <span class="cocktail-platter-spokes" id="cocktailPlatterSpokes"></span>
               </div>
-              <p class="cocktail-ing">Rhum agricole, citron vert, sirop de canne.</p>
-              <p class="cocktail-tag">Le classique créole</p>
-            </div>
-          </article>
 
-          <!-- Mojito créole -->
-          <article class="cocktail-card reveal">
-            <div class="cocktail-art">
-              <svg viewBox="0 0 120 150" role="img" aria-label="Mojito créole">
-                <ellipse cx="60" cy="131" rx="31" ry="5" fill="rgba(59,42,29,.12)"/>
-                <path d="M40 40h40l-4 84a8 8 0 0 1-8 7H52a8 8 0 0 1-8-7z" fill="#FBF5E6" stroke="#172E2C" stroke-width="2.6" stroke-linejoin="round"/>
-                <path d="M43 56h34l-3 66a6 6 0 0 1-6 6H52a6 6 0 0 1-6-6z" fill="#BFD9A8"/>
-                <path d="M43 56h34" stroke="#172E2C" stroke-width="2.6"/>
-                <circle cx="47" cy="45" r="10" fill="#8FBF6A" stroke="#172E2C" stroke-width="2.4"/>
-                <path d="M47 36v18M38 45h18M40 38l14 14M54 38L40 52" stroke="#F8EBD5" stroke-width="1.4"/>
-                <ellipse cx="63" cy="49" rx="6.5" ry="3" fill="#4F7F43" transform="rotate(-32 63 49)"/>
-                <ellipse cx="72" cy="56" rx="6" ry="2.8" fill="#5C8F4E" transform="rotate(24 72 56)"/>
-                <ellipse cx="58" cy="60" rx="5.5" ry="2.6" fill="#4F7F43" transform="rotate(38 58 60)"/>
-                <rect x="66" y="20" width="5" height="36" rx="2.5" fill="#E2725B" transform="rotate(9 68.5 38)"/>
-                <circle cx="56" cy="78" r="1.8" fill="#F8EBD5" opacity=".6"/>
-                <circle cx="68" cy="88" r="1.5" fill="#F8EBD5" opacity=".6"/>
-                <circle cx="61" cy="100" r="1.4" fill="#F8EBD5" opacity=".6"/>
-              </svg>
-            </div>
-            <div class="cocktail-body">
-              <div class="cocktail-top">
-                <h3 class="cocktail-name">Mojito créole</h3>
-                <span class="cocktail-price">10 €</span>
+              <div class="cocktail-orbit" id="cocktailOrbit">
+                <button
+                  class="cocktail-orb is-active"
+                  type="button"
+                  data-index="0"
+                  data-name="Ti' Punch"
+                  data-price="9 €"
+                  data-ing="Rhum agricole, citron vert, sirop de canne."
+                  data-tag="Le classique créole"
+                  aria-pressed="true">
+                  <span class="cocktail-orb-frame">
+                    <img
+                      src="src/assets/images/cocktail_ti_punch_1796374953334.jpg"
+                      alt="Ti' Punch servi dans un verre à whisky avec citron vert sur une table en bois"
+                      width="1200"
+                      height="900"
+                      referrerpolicy="no-referrer">
+                  </span>
+                  <span class="cocktail-orb-label">Ti' Punch</span>
+                </button>
+
+                <button
+                  class="cocktail-orb"
+                  type="button"
+                  data-index="1"
+                  data-name="Mojito créole"
+                  data-price="10 €"
+                  data-ing="Rhum blanc, menthe fraîche, citron vert, eau gazeuse."
+                  data-tag="Fraîcheur des tropiques"
+                  aria-pressed="false">
+                  <span class="cocktail-orb-frame">
+                    <img
+                      src="src/assets/images/cocktail_mojito_creole_1796374953966.jpg"
+                      alt="Mojito créole avec menthe fraîche et citron vert posé sur une table en bois"
+                      width="1200"
+                      height="900"
+                      referrerpolicy="no-referrer">
+                  </span>
+                  <span class="cocktail-orb-label">Mojito créole</span>
+                </button>
+
+                <button
+                  class="cocktail-orb"
+                  type="button"
+                  data-index="2"
+                  data-name="Piña Colada"
+                  data-price="11 €"
+                  data-ing="Rhum, ananas frais, lait de coco."
+                  data-tag="Le goût du sunset"
+                  aria-pressed="false">
+                  <span class="cocktail-orb-frame">
+                    <img
+                      src="src/assets/images/cocktail_pina_colada_1796374954309.jpg"
+                      alt="Piña Colada onctueuse garnie d'ananas frais posée sur une table en bois"
+                      width="1200"
+                      height="900"
+                      referrerpolicy="no-referrer">
+                  </span>
+                  <span class="cocktail-orb-label">Piña Colada</span>
+                </button>
+
+                <button
+                  class="cocktail-orb"
+                  type="button"
+                  data-index="3"
+                  data-name="Planteur"
+                  data-price="10 €"
+                  data-ing="Rhum ambré, orange, ananas, grenadine."
+                  data-tag="Généreux &amp; fruité"
+                  aria-pressed="false">
+                  <span class="cocktail-orb-frame">
+                    <img
+                      src="src/assets/images/cocktail_planteur_1796374954770.jpg"
+                      alt="Planteur aux couleurs crépusculaires garni d'orange et cannelle posé sur une table en bois"
+                      width="1200"
+                      height="900"
+                      referrerpolicy="no-referrer">
+                  </span>
+                  <span class="cocktail-orb-label">Planteur</span>
+                </button>
+
+                <button
+                  class="cocktail-orb"
+                  type="button"
+                  data-index="4"
+                  data-name="Punch coco"
+                  data-price="11 €"
+                  data-ing="Rhum, coco, ananas, citron vert. Servi dans sa noix."
+                  data-tag="La spéciale du bar"
+                  aria-pressed="false">
+                  <span class="cocktail-orb-frame">
+                    <img
+                      src="src/assets/images/cocktail_punch_coco_1796374954940.jpg"
+                      alt="Punch coco servi dans sa noix de coco fraîche posée sur une table en bois"
+                      width="1200"
+                      height="900"
+                      referrerpolicy="no-referrer">
+                  </span>
+                  <span class="cocktail-orb-label">Punch coco</span>
+                </button>
+
+                <button
+                  class="cocktail-orb"
+                  type="button"
+                  data-index="5"
+                  data-name="Virgin Colada"
+                  data-price="7 €"
+                  data-ing="Ananas, coco, citron vert, sans alcool."
+                  data-tag="Sans alcool"
+                  aria-pressed="false">
+                  <span class="cocktail-orb-frame">
+                    <img
+                      src="src/assets/images/cocktail_virgin_colada_1796374955726.jpg"
+                      alt="Virgin Colada sans alcool garni d'ananas et de menthe posé sur une table en bois"
+                      width="1200"
+                      height="900"
+                      referrerpolicy="no-referrer">
+                  </span>
+                  <span class="cocktail-orb-label">Virgin Colada</span>
+                </button>
               </div>
-              <p class="cocktail-ing">Rhum blanc, menthe fraîche, citron vert, eau gazeuse.</p>
-              <p class="cocktail-tag">Fraîcheur des tropiques</p>
             </div>
-          </article>
 
-          <!-- Piña Colada -->
-          <article class="cocktail-card reveal">
-            <div class="cocktail-art">
-              <svg viewBox="0 0 120 150" role="img" aria-label="Piña Colada">
-                <ellipse cx="60" cy="132" rx="30" ry="5" fill="rgba(59,42,29,.12)"/>
-                <path d="M49 38h22c0 11 13 19 13 38 0 21-11 33-24 33S36 97 36 76c0-19 13-27 13-38z" fill="#FBF5E6" stroke="#172E2C" stroke-width="2.6" stroke-linejoin="round"/>
-                <path d="M47 58c8 5 18 5 26 0 4 7 8 13 8 20 0 18-9 27-21 27S39 96 39 78c0-7 4-13 8-20z" fill="#F3E3C3"/>
-                <path d="M45 58c9 6 21 6 30 0" stroke="#FFF9EC" stroke-width="4" fill="none" stroke-linecap="round"/>
-                <path d="M70 40l19-13 5 21z" fill="#F2B544" stroke="#172E2C" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M78 36l9 7M82 32l8 6" stroke="#C98A2E" stroke-width="1.4"/>
-                <circle cx="52" cy="44" r="6" fill="#C0392B" stroke="#172E2C" stroke-width="2.2"/>
-                <path d="M52 38c1-5 4-7 8-8" stroke="#172E2C" stroke-width="2" fill="none" stroke-linecap="round"/>
-                <rect x="60" y="12" width="5" height="38" rx="2.5" fill="#2C7A74" transform="rotate(-8 62.5 31)"/>
-                <path d="M39 24c4-8 14-8 18 0z" fill="#E2725B" stroke="#172E2C" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M48 24v18" stroke="#172E2C" stroke-width="2"/>
-              </svg>
+            <div class="cocktail-controls">
+              <button class="cocktail-turn-btn" id="cocktailPrev" type="button" aria-label="Faire tourner le plateau vers le cocktail précédent">
+                <span aria-hidden="true">←</span>
+                <span>Précédent</span>
+              </button>
+              <div class="cocktail-dots" id="cocktailDots" role="tablist" aria-label="Choisir un cocktail sur le plateau"></div>
+              <button class="cocktail-turn-btn" id="cocktailNext" type="button" aria-label="Faire tourner le plateau vers le cocktail suivant">
+                <span>Tourner</span>
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
-            <div class="cocktail-body">
-              <div class="cocktail-top">
-                <h3 class="cocktail-name">Piña Colada</h3>
-                <span class="cocktail-price">11 €</span>
-              </div>
-              <p class="cocktail-ing">Rhum, ananas frais, lait de coco.</p>
-              <p class="cocktail-tag">Le goût du sunset</p>
-            </div>
-          </article>
+          </div>
 
-          <!-- Planteur -->
-          <article class="cocktail-card reveal">
-            <div class="cocktail-art">
-              <svg viewBox="0 0 120 150" role="img" aria-label="Planteur">
-                <defs>
-                  <linearGradient id="planteurGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#F2B544"/>
-                    <stop offset=".5" stop-color="#E08A3C"/>
-                    <stop offset="1" stop-color="#C0392B"/>
-                  </linearGradient>
-                </defs>
-                <ellipse cx="60" cy="131" rx="31" ry="5" fill="rgba(59,42,29,.12)"/>
-                <path d="M40 40h40l-4 84a8 8 0 0 1-8 7H52a8 8 0 0 1-8-7z" fill="#FBF5E6" stroke="#172E2C" stroke-width="2.6" stroke-linejoin="round"/>
-                <path d="M43 56h34l-3 66a6 6 0 0 1-6 6H52a6 6 0 0 1-6-6z" fill="url(#planteurGrad)"/>
-                <path d="M43 56h34" stroke="#172E2C" stroke-width="2.6"/>
-                <circle cx="47" cy="45" r="10" fill="#E08A3C" stroke="#172E2C" stroke-width="2.4"/>
-                <path d="M47 36v18M38 45h18M40 38l14 14M54 38L40 52" stroke="#F8EBD5" stroke-width="1.4"/>
-                <circle cx="64" cy="116" r="5" fill="#C0392B" stroke="#172E2C" stroke-width="1.8"/>
-                <rect x="66" y="20" width="5" height="36" rx="2.5" fill="#E2725B" transform="rotate(9 68.5 38)"/>
-              </svg>
+          <!-- Détails du cocktail mis en avant à droite -->
+          <aside class="cocktail-panel" id="cocktailPanel" aria-live="polite">
+            <p class="cocktail-panel-meta">
+              <span id="cocktailPanelCounter">01 / 06</span>
+              <span aria-hidden="true">·</span>
+              <span id="cocktailPanelTag">Le classique créole</span>
+            </p>
+            <div class="cocktail-panel-head">
+              <h3 class="cocktail-panel-name" id="cocktailPanelName">Ti' Punch</h3>
+              <span class="cocktail-panel-price" id="cocktailPanelPrice">9 €</span>
             </div>
-            <div class="cocktail-body">
-              <div class="cocktail-top">
-                <h3 class="cocktail-name">Planteur</h3>
-                <span class="cocktail-price">10 €</span>
-              </div>
-              <p class="cocktail-ing">Rhum ambré, orange, ananas, grenadine.</p>
-              <p class="cocktail-tag">Généreux &amp; fruité</p>
-            </div>
-          </article>
-
-          <!-- Punch coco -->
-          <article class="cocktail-card reveal">
-            <div class="cocktail-art">
-              <svg viewBox="0 0 120 150" role="img" aria-label="Punch coco">
-                <ellipse cx="60" cy="128" rx="37" ry="6" fill="rgba(59,42,29,.12)"/>
-                <circle cx="60" cy="90" r="36" fill="#7A4A30" stroke="#172E2C" stroke-width="2.6"/>
-                <path d="M27 96c4 15 17 26 33 26s29-11 33-26" fill="none" stroke="#5E3623" stroke-width="2" opacity=".6"/>
-                <ellipse cx="60" cy="70" rx="28" ry="9" fill="#F8EBD5" stroke="#172E2C" stroke-width="2.4"/>
-                <ellipse cx="60" cy="70" rx="22" ry="6.5" fill="#F3E3C3"/>
-                <circle cx="49" cy="98" r="3" fill="#3B2A1D"/>
-                <circle cx="60" cy="102" r="3" fill="#3B2A1D"/>
-                <circle cx="71" cy="98" r="3" fill="#3B2A1D"/>
-                <rect x="64" y="30" width="5" height="42" rx="2.5" fill="#E2725B" transform="rotate(10 66.5 51)"/>
-                <path d="M78 66l17-11 4 19z" fill="#F2B544" stroke="#172E2C" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M52 66c-2-8 2-13 8-15-1 7-3 12-8 15z" fill="#5C8F4E" stroke="#172E2C" stroke-width="1.8"/>
-              </svg>
-            </div>
-            <div class="cocktail-body">
-              <div class="cocktail-top">
-                <h3 class="cocktail-name">Punch coco</h3>
-                <span class="cocktail-price">11 €</span>
-              </div>
-              <p class="cocktail-ing">Rhum, coco, ananas, citron vert. Servi dans sa noix.</p>
-              <p class="cocktail-tag">La spéciale du bar</p>
-            </div>
-          </article>
-
-          <!-- Virgin Colada -->
-          <article class="cocktail-card reveal">
-            <div class="cocktail-art">
-              <svg viewBox="0 0 120 150" role="img" aria-label="Virgin Colada">
-                <ellipse cx="60" cy="131" rx="31" ry="5" fill="rgba(59,42,29,.12)"/>
-                <path d="M40 40h40l-4 84a8 8 0 0 1-8 7H52a8 8 0 0 1-8-7z" fill="#FBF5E6" stroke="#172E2C" stroke-width="2.6" stroke-linejoin="round"/>
-                <path d="M43 54h34l-3 68a6 6 0 0 1-6 6H52a6 6 0 0 1-6-6z" fill="#F3E3C3"/>
-                <path d="M43 54h34" stroke="#172E2C" stroke-width="2.6"/>
-                <path d="M66 38l18-12 5 20z" fill="#F2B544" stroke="#172E2C" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M74 34l8 6M78 30l8 6" stroke="#C98A2E" stroke-width="1.4"/>
-                <rect x="52" y="20" width="5" height="36" rx="2.5" fill="#2C7A74" transform="rotate(-8 54.5 38)"/>
-                <ellipse cx="60" cy="50" rx="6" ry="2.8" fill="#5C8F4E" transform="rotate(-30 60 50)"/>
-                <ellipse cx="68" cy="56" rx="5.5" ry="2.6" fill="#4F7F43" transform="rotate(24 68 56)"/>
-                <circle cx="58" cy="80" r="1.7" fill="#FFF9EC" opacity=".7"/>
-                <circle cx="68" cy="92" r="1.5" fill="#FFF9EC" opacity=".7"/>
-              </svg>
-            </div>
-            <div class="cocktail-body">
-              <div class="cocktail-top">
-                <h3 class="cocktail-name">Virgin Colada</h3>
-                <span class="cocktail-price">7 €</span>
-              </div>
-              <p class="cocktail-ing">Ananas, coco, citron vert, sans alcool.</p>
-              <p class="cocktail-tag">Sans alcool</p>
-            </div>
-          </article>
-
+            <div class="cocktail-panel-divider" aria-hidden="true"></div>
+            <p class="cocktail-panel-label">Composition</p>
+            <p class="cocktail-panel-ing" id="cocktailPanelIng">Rhum agricole, citron vert, sirop de canne.</p>
+            <p class="cocktail-panel-hint">Faites tourner le plateau ou cliquez sur un verre pour afficher ses détails.</p>
+          </aside>
         </div>
 
         <p class="cocktails-note">
